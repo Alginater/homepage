@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const tech = await getCollection('tech');
+
+// カテゴリごとにまとめる（カテゴリ名順、中は名前順）
+const groups = new Map<string, typeof tech>();
+for (const item of tech) {
+  const list = groups.get(item.data.category) ?? [];
+  list.push(item);
+  groups.set(item.data.category, list);
+}
+const categories = [...groups.keys()].sort((a, b) => a.localeCompare(b, 'ja'));
+for (const list of groups.values()) {
+  list.sort((a, b) => a.data.name.localeCompare(b.data.name, 'ja'));
+}
+---
+
+<BaseLayout title="技術">
+  <h1>技術スタック</h1>
+  {
+    categories.length > 0 ? (
+      categories.map((category) => (
+        <section>
+          <h2>{category}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">技術</th>
+                <th scope="col">レベル</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.get(category)!.map((item) => (
+                <tr>
+                  <td>{item.data.name}</td>
+                  <td>{item.data.level}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ))
+    ) : (
+      <p class="empty">技術スタックは準備中です。</p>
+    )
+  }
+</BaseLayout>
+
+<style>
+  section + section {
+    margin-top: 2rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+  }
+  th {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    background: var(--color-surface);
+  }
+</style>

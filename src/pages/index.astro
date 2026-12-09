@@ -1,16 +1,67 @@
 ---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// 新しい順に3件
+const works = (await getCollection('works'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const techCount = (await getCollection('tech')).length;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="hero">
+    <h1>{SITE_TITLE}</h1>
+    {SITE_DESCRIPTION ? <p class="lead">{SITE_DESCRIPTION}</p> : <p class="lead muted">（紹介文は準備中です）</p>}
+  </section>
+
+  <section>
+    <h2>最近の実績</h2>
+    {
+      works.length > 0 ? (
+        <div class="grid">
+          {works.map((work) => (
+            <WorkCard work={work} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">実績は準備中です。</p>
+      )
+    }
+    <p class="more"><a href="/works/">実績の一覧へ →</a></p>
+  </section>
+
+  <section>
+    <h2>技術スタック</h2>
+    <p>
+      {techCount > 0 ? `${techCount}件の技術を掲載しています。` : '技術スタックは準備中です。'}
+    </p>
+    <p class="more"><a href="/tech/">技術の一覧へ →</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 2rem 1rem;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+  }
+  .lead {
+    font-size: 1.125rem;
+  }
+  section + section {
+    margin-top: 3rem;
+  }
+  .grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .more {
+    margin-top: 1rem;
+  }
+</style>
