@@ -1,0 +1,27 @@
+---
+// 存在しない URL へのアクセス時に表示される（wrangler.jsonc の not_found_handling: "404-page"）
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="ページが見つかりません">
+  <div class="notfound">
+    <p class="code">404</p>
+    <h1>ページが見つかりません</h1>
+    <p class="muted">お探しのページは移動または削除された可能性があります。</p>
+    <p><a href="/">ホームへ戻る</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: 3rem;
+    text-align: center;
+  }
+  .code {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-muted);
+  }
+</style>

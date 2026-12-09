@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+
+// 新しい順
+const works = (await getCollection('works')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="実績">
+  <h1>実績</h1>
+  {
+    works.length > 0 ? (
+      <div class="grid">
+        {works.map((work) => (
+          <WorkCard work={work} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">実績は準備中です。</p>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

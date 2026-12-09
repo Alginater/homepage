@@ -1,0 +1,76 @@
+---
+// 実績の詳細ページ。src/content/works/xxx.md → /works/xxx/
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { id: work.id },
+    props: { work },
+  }));
+}
+
+interface Props {
+  work: CollectionEntry<'works'>;
+}
+
+const { work } = Astro.props;
+const { title, date, summary, tags, url } = work.data;
+const { Content } = await render(work);
+---
+
+<BaseLayout title={title} description={summary}>
+  <article>
+    <p class="back"><a href="/works/">← 実績の一覧</a></p>
+    <h1>{title}</h1>
+    <p class="muted"><FormattedDate date={date} /></p>
+    {
+      tags.length > 0 && (
+        <ul class="tags">
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      url && (
+        <p>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            サイトを見る ↗
+          </a>
+        </p>
+      )
+    }
+    <div class="body">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back {
+    margin: 0;
+  }
+  h1 {
+    margin-bottom: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .tags li {
+    padding: 0 0.625rem;
+    font-size: 0.8125rem;
+    background: var(--color-surface);
+    border-radius: 999px;
+  }
+  .body {
+    margin-top: 2rem;
+  }
+</style>
