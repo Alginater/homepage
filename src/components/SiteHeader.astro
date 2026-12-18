@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/home/logo.jpg';
 import { SITE_TITLE } from '../consts';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -18,7 +20,16 @@ const links = [
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/"><span>{SITE_TITLE}</span></a>
+    <a class="wordmark" href="/">
+      <Image
+        src={logo}
+        alt={SITE_TITLE}
+        width={88}
+        height={88}
+        densities={[1, 2, 3]}
+        loading="eager"
+      />
+    </a>
 
     <div class="header-controls">
       <button class="language" type="button" aria-label="EN（英語版は準備中）" disabled>EN</button>
@@ -53,6 +64,26 @@ const links = [
   </div>
 </header>
 
+<script>
+  const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+
+  if (mobileMenu) {
+    document.addEventListener('pointerdown', (event) => {
+      if (!mobileMenu.open) return;
+      if (event.target instanceof Node && mobileMenu.contains(event.target)) return;
+
+      mobileMenu.open = false;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mobileMenu.open) return;
+
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary')?.focus({ preventScroll: true });
+    });
+  }
+</script>
+
 <style>
   .site-header {
     position: sticky;
@@ -70,15 +101,25 @@ const links = [
     gap: 0.75rem;
   }
   .wordmark:any-link {
-    color: var(--color-text);
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.055em;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3.625rem;
+    block-size: 4.125rem;
+    overflow: hidden;
+    border-radius: 4px;
     text-decoration: none;
   }
-  .wordmark span {
-    display: inline-block;
-    text-decoration: none;
+  .wordmark:focus-visible {
+    outline-offset: 2px;
+  }
+  .wordmark img {
+    display: block;
+    flex: none;
+    max-inline-size: none;
+    inline-size: 5.5rem;
+    block-size: 5.5rem;
   }
   nav ul {
     margin: 0;
@@ -180,6 +221,14 @@ const links = [
     text-underline-offset: 0.22em;
   }
   @media (width < 48rem), (hover: none) and (pointer: coarse) {
+    .wordmark:any-link {
+      inline-size: 2.5rem;
+      block-size: 2.75rem;
+    }
+    .wordmark img {
+      inline-size: 3.75rem;
+      block-size: 3.75rem;
+    }
     .desktop-nav {
       display: none;
     }
