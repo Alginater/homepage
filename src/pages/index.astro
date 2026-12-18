@@ -1,67 +1,301 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import hero from '../assets/home/hero.jpg';
+import gelDetail from '../assets/home/gel-detail.webp';
 import WorkCard from '../components/WorkCard.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, TECHNOLOGY_NAME } from '../consts';
+import { getSiteWorks } from '../data/works';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
-// 新しい順に3件
-const works = (await getCollection('works'))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3);
-
-const techCount = (await getCollection('tech')).length;
+const works = (await getSiteWorks()).slice(0, 3);
+const heroAlt = '表面を覆う青いゲル';
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <h1>{SITE_TITLE}</h1>
-    {SITE_DESCRIPTION ? <p class="lead">{SITE_DESCRIPTION}</p> : <p class="lead muted">（紹介文は準備中です）</p>}
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">{SITE_TITLE}</h1>
+      <p class="technology-name">{TECHNOLOGY_NAME}</p>
+      <p class="lead">{SITE_DESCRIPTION}</p>
+    </div>
+    <figure class="hero-figure">
+      <a id="hero-image-link" class="hero-image-link" href={hero.src} aria-label="消火剤の技術イメージを拡大">
+        <Image
+          src={hero}
+          alt={heroAlt}
+          widths={[160, 240, 360]}
+          sizes="((width < 48rem) or ((hover: none) and (pointer: coarse))) min(42vw, 27.6rem), (min-width: 960px) 460px, 50vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+      <figcaption>消火剤の技術イメージ</figcaption>
+    </figure>
   </section>
 
-  <section>
-    <h2>最近の実績</h2>
-    {
-      works.length > 0 ? (
-        <div class="grid">
-          {works.map((work) => (
-            <WorkCard work={work} />
-          ))}
-        </div>
-      ) : (
-        <p class="empty">実績は準備中です。</p>
-      )
-    }
-    <p class="more"><a href="/works/">実績の一覧へ →</a></p>
+  <dialog
+    id="hero-image-dialog"
+    class="image-dialog"
+    aria-label="消火剤の技術イメージ"
+    style={{ '--image-ratio': hero.width / hero.height }}
+  >
+    <form method="dialog">
+      <button type="submit" aria-label="閉じる">×</button>
+    </form>
+    <img src={hero.src} width={hero.width} height={hero.height} alt={heroAlt} loading="lazy" decoding="async" />
+  </dialog>
+
+  <section class="home-section" aria-labelledby="technology-title">
+    <div class="section-heading">
+      <h2 id="technology-title">技術紹介</h2>
+    </div>
+    <a class="feature" href="/tech/">
+      <Image
+        class="feature-image"
+        src={gelDetail}
+        alt=""
+        widths={[320, 480, 760, 960]}
+        sizes="(min-width: 960px) 370px, (min-width: 768px) 40vw, calc(100vw - 40px)"
+      />
+      <div class="feature-copy">
+        <h3>火元を覆うゲルの仕組み</h3>
+        <p>二つの液を組み合わせる仕組みと、試作に取り組む背景を紹介します。</p>
+      </div>
+    </a>
   </section>
 
-  <section>
-    <h2>技術スタック</h2>
-    <p>
-      {techCount > 0 ? `${techCount}件の技術を掲載しています。` : '技術スタックは準備中です。'}
-    </p>
-    <p class="more"><a href="/tech/">技術の一覧へ →</a></p>
+  <section class="home-section" aria-labelledby="works-title">
+    <div class="section-heading">
+      <h2 id="works-title">最近の実績</h2>
+      <a class="section-link" href="/works/">実績一覧</a>
+    </div>
+    {works.length > 0 ? (
+      <div class="work-grid">
+        {works.map((work) => <WorkCard work={work} />)}
+      </div>
+    ) : (
+      <p class="empty">実績は準備中です。</p>
+    )}
   </section>
 </BaseLayout>
 
+<script>
+  const imageLink = document.querySelector<HTMLAnchorElement>('#hero-image-link');
+  const imageDialog = document.querySelector<HTMLDialogElement>('#hero-image-dialog');
+
+  if (imageLink && typeof imageDialog?.showModal === 'function') {
+    imageLink.setAttribute('aria-haspopup', 'dialog');
+    imageLink.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      imageDialog.showModal();
+    });
+    imageDialog.addEventListener('click', (event) => {
+      if (event.target === imageDialog) imageDialog.close();
+    });
+    imageDialog.addEventListener('close', () => imageLink.focus({ preventScroll: true }));
+  }
+</script>
+
 <style>
   .hero {
-    padding-block: 2rem 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+    align-items: center;
+    gap: clamp(1.75rem, 4.2vw, 3.25rem);
+    padding-block: 1.125rem 2rem;
   }
-  .hero h1 {
+  .hero-copy h1 {
     margin: 0;
-    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-size: clamp(2.15rem, 6.2vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.075em;
+  }
+  .technology-name {
+    margin: 1.25rem 0 0;
+    color: var(--color-accent);
+    font-size: clamp(1rem, 1.9vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
   }
   .lead {
-    font-size: 1.125rem;
+    max-inline-size: 34ic;
+    margin: 0.875rem 0 0;
+    color: var(--color-muted);
   }
-  section + section {
-    margin-top: 3rem;
+  .hero-figure {
+    align-self: start;
+    min-inline-size: 0;
+    margin: 0;
   }
-  .grid {
+  .hero-image-link {
+    display: block;
+    border-radius: var(--radius);
+    cursor: zoom-in;
+  }
+  .hero-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  figcaption {
+    margin-block-start: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: end;
+  }
+  .image-dialog {
+    inline-size: min(calc(100% - 2rem), 58rem, calc((100dvh - 2rem) * var(--image-ratio)));
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+  }
+  .image-dialog::backdrop {
+    background: rgb(13 25 37 / 78%);
+  }
+  .image-dialog form {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    margin: 0;
+  }
+  .image-dialog button {
     display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgb(0 0 0 / 70%);
+    font: inherit;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 3px rgb(255 255 255 / 85%);
+    cursor: pointer;
+  }
+  .image-dialog button:focus-visible {
+    outline-color: white;
+    outline-offset: -2px;
+  }
+  .image-dialog img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+  }
+  .home-section {
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: inherit;
+    background: var(--color-surface);
+    text-decoration: none;
+  }
+  .feature:hover {
+    border-color: var(--color-accent);
+  }
+  .feature-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 12rem;
+    object-fit: cover;
+  }
+  .feature-copy {
+    align-self: center;
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+  }
+  .feature-copy h3 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.55vw, 1.625rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+  }
+  .feature-copy p {
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-block-end: 0.5rem;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.9vw, 1.875rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+  }
+  .section-link {
+    padding-block: 0.25rem 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
-  .more {
-    margin-top: 1rem;
+  @media (width < 48rem) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .work-grid > :global(:nth-child(n + 3)) {
+      display: none;
+    }
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero {
+      padding-block: 0 0.25rem;
+    }
+    .feature-image {
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+      min-block-size: 0;
+    }
+  }
+  @media (width < 48rem), (hover: none) and (pointer: coarse) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) min(42vw, 48%);
+      column-gap: clamp(0.75rem, 3vw, 1.5rem);
+    }
+    .hero-copy h1 {
+      font-size: clamp(1.25rem, 6vw, 2.75rem);
+    }
+    .technology-name,
+    .lead {
+      margin-block-start: 0.625rem;
+      font-size: 0.875rem;
+    }
+    .hero-figure img {
+      aspect-ratio: 3 / 2;
+    }
+    .hero-figure figcaption {
+      font-size: 0.6875rem;
+    }
   }
 </style>

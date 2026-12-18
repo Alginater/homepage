@@ -5,12 +5,16 @@ import { z } from 'astro/zod';
 
 const works = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/works' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
     tags: z.array(z.string()),
-    url: z.string().optional(),
+    sources: z.array(z.object({ label: z.string(), url: z.url() })),
+    thumbnail: z.object({
+      image: image(),
+      alt: z.string(),
+    }).optional(),
   }),
 });
 const tech = defineCollection({
