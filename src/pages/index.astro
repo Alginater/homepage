@@ -7,7 +7,7 @@ import { SITE_DESCRIPTION, SITE_TITLE, TECHNOLOGY_NAME } from '../consts';
 import { getSiteWorks } from '../data/works';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const works = (await getSiteWorks()).slice(0, 3);
+const works = (await getSiteWorks()).slice(0, 6);
 const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図';
 ---
 
@@ -70,8 +70,23 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
       <a class="section-link" href="/works/">実績一覧</a>
     </div>
     {works.length > 0 ? (
-      <div class="work-grid">
-        {works.map((work) => <WorkCard work={work} />)}
+      <div class="work-carousel" data-work-carousel>
+        <div class="work-carousel-track" data-carousel-track>
+          {works.map((work) => <WorkCard work={work} />)}
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow-prev" data-carousel-prev aria-label="前の実績を表示" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow carousel-arrow-next" data-carousel-next aria-label="次の実績を表示" hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="carousel-bar" data-carousel-bar aria-hidden="true" hidden>
+          <div class="carousel-thumb" data-carousel-thumb></div>
+        </div>
       </div>
     ) : (
       <p class="empty">実績は準備中です。</p>
@@ -95,6 +110,190 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
       if (event.target === imageDialog) imageDialog.close();
     });
     imageDialog.addEventListener('close', () => imageLink.focus({ preventScroll: true }));
+  }
+
+  const carousel = document.querySelector<HTMLElement>('[data-work-carousel]');
+  if (carousel) setupCarousel(carousel);
+
+  function setupCarousel(carousel: HTMLElement) {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const bar = carousel.querySelector<HTMLElement>('[data-carousel-bar]');
+    const thumb = carousel.querySelector<HTMLElement>('[data-carousel-thumb]');
+    if (!track || !prev || !next || !bar || !thumb) return;
+    carousel.dataset.enhanced = '';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const step = () => {
+      const card = track.firstElementChild;
+      if (!card) return track.clientWidth;
+      return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    };
+    let hidingEdge: 'prev' | 'next' | null = null;
+    let scrollTarget: number | null = null;
+    let scrollTimer = 0;
+    const clearScrollState = () => {
+      hidingEdge = null;
+      scrollTarget = null;
+      if (scrollTimer) {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = 0;
+      }
+    };
+    const scrollByStep = (direction: 1 | -1) => {
+      const max = maxScroll();
+      const base = scrollTarget ?? track.scrollLeft;
+      const target = Math.min(max, Math.max(0, base + direction * step()));
+      clearScrollState();
+      scrollTarget = target;
+      if (direction === -1 && target <= 1) {
+        hidingEdge = 'prev';
+      } else if (direction === 1 && target >= max - 1) {
+        hidingEdge = 'next';
+      }
+      scrollTimer = window.setTimeout(() => {
+        clearScrollState();
+        requestUpdate();
+      }, 800);
+      update();
+      track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = maxScroll();
+      const left = track.scrollLeft;
+      if ((hidingEdge === 'prev' && left <= 1) || (hidingEdge === 'next' && left >= max - 1)) {
+        clearScrollState();
+      }
+      const focused = document.activeElement;
+      prev.hidden = hidingEdge !== 'next' && (left <= 1 || hidingEdge === 'prev');
+      next.hidden = hidingEdge !== 'prev' && (left >= max - 1 || hidingEdge === 'next');
+      if (focused instanceof HTMLButtonElement && focused.hidden) {
+        const other = focused === prev ? next : prev;
+        if (!other.hidden) other.focus({ preventScroll: true });
+      }
+      bar.hidden = max <= 1;
+      if (max > 1) {
+        const barWidth = bar.clientWidth;
+        const thumbWidth = Math.max((barWidth * track.clientWidth) / track.scrollWidth, 32);
+        thumb.style.inlineSize = `${thumbWidth}px`;
+        thumb.style.transform = `translateX(${(left / max) * (barWidth - thumbWidth)}px)`;
+      }
+    };
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    track.addEventListener('scroll', requestUpdate, { passive: true });
+    track.addEventListener(
+      'scrollend',
+      () => {
+        if (hidingEdge || scrollTarget !== null) {
+          clearScrollState();
+          requestUpdate();
+        }
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'wheel',
+      () => {
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'touchstart',
+      () => {
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
+      },
+      { passive: true },
+    );
+    new ResizeObserver(requestUpdate).observe(track);
+    prev.addEventListener('click', () => scrollByStep(-1));
+    next.addEventListener('click', () => scrollByStep(1));
+
+    let drag: { pointerId: number; startX: number; startScroll: number } | null = null;
+    bar.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || maxScroll() <= 0) return;
+      event.preventDefault();
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
+      const rect = thumb.getBoundingClientRect();
+      if (event.clientX >= rect.left - 8 && event.clientX <= rect.right + 8) {
+        drag = { pointerId: event.pointerId, startX: event.clientX, startScroll: track.scrollLeft };
+        bar.setPointerCapture(event.pointerId);
+        track.style.scrollSnapType = 'none';
+      } else {
+        scrollByStep(event.clientX < rect.left ? -1 : 1);
+      }
+    });
+    bar.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const range = bar.clientWidth - thumb.offsetWidth;
+      if (range <= 0) return;
+      track.scrollLeft = drag.startScroll + (event.clientX - drag.startX) * (maxScroll() / range);
+    });
+    const endDrag = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      drag = null;
+      track.style.scrollSnapType = '';
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    let trackDrag: { pointerId: number; startX: number; startScroll: number; moved: boolean } | null = null;
+    let suppressClick = false;
+    track.addEventListener('dragstart', (event) => event.preventDefault());
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || maxScroll() <= 0) return;
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
+      trackDrag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScroll: track.scrollLeft,
+        moved: false,
+      };
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const dx = event.clientX - trackDrag.startX;
+      if (!trackDrag.moved) {
+        if (Math.abs(dx) < 5) return;
+        trackDrag.moved = true;
+        track.setPointerCapture(event.pointerId);
+        track.style.scrollSnapType = 'none';
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = trackDrag.startScroll - dx;
+    });
+    const endTrackDrag = (event: PointerEvent) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const wasMoved = trackDrag.moved;
+      trackDrag = null;
+      if (wasMoved) {
+        track.style.scrollSnapType = '';
+        track.classList.remove('is-dragging');
+        suppressClick = true;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+      }
+    };
+    track.addEventListener('pointerup', endTrackDrag);
+    track.addEventListener('pointercancel', endTrackDrag);
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      { capture: true },
+    );
+    update();
   }
 </script>
 
@@ -264,10 +463,111 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     font-weight: 700;
     text-underline-offset: 0.2em;
   }
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+  .work-carousel {
+    position: relative;
+  }
+  .work-carousel-track {
+    display: flex;
+    gap: 0.75rem;
+    /* mobile: bleed to the screen edges so neighbours peek; padding keeps focus outline (2px+3px) from clipping */
+    margin-block: -0.375rem;
+    margin-inline: calc(-1 * var(--container-padding-inline));
+    padding: 0.375rem var(--container-padding-inline);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .work-carousel[data-enhanced] .work-carousel-track {
+    scrollbar-width: none;
+  }
+  .work-carousel[data-enhanced] .work-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .work-carousel-track > :global(*) {
+    flex: 0 0 44%;
+    scroll-snap-align: center;
+  }
+  .carousel-arrow {
+    display: none;
+  }
+  .carousel-bar {
+    position: relative;
+    display: block;
+    block-size: 0.125rem;
+    margin-block-start: 0.875rem;
+    border-radius: 999px;
+    background: rgb(23 41 56 / 10%);
+    touch-action: none;
+    cursor: pointer;
+  }
+  .carousel-bar::before {
+    position: absolute;
+    inset: -0.75rem 0;
+    content: '';
+  }
+  .carousel-thumb {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 2rem;
+    border-radius: inherit;
+    background: rgb(23 41 56 / 28%);
+  }
+  .carousel-arrow[hidden],
+  .carousel-bar[hidden] {
+    display: none;
+  }
+  @media (width >= 48rem) {
+    .work-carousel-track {
+      gap: 1rem;
+      margin-inline: -0.375rem;
+      padding-inline: 0.375rem;
+    }
+    .work-carousel-track > :global(*) {
+      flex-basis: calc((100% - 2rem) / 3.3);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work-carousel-track {
+      cursor: grab;
+      scroll-snap-type: none;
+    }
+    .work-carousel-track.is-dragging,
+    .work-carousel-track.is-dragging :global(a) {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .carousel-arrow {
+      position: absolute;
+      inset-block-start: calc(50% - 0.5rem);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 0;
+      border: 1px solid rgb(23 41 56 / 15%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 72%);
+      color: rgb(23 41 56 / 80%);
+      box-shadow: 0 2px 8px rgb(23 41 56 / 18%);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .carousel-arrow:hover {
+      background: rgb(255 255 255 / 92%);
+      color: var(--color-accent);
+    }
+    .carousel-arrow-prev {
+      inset-inline-start: 0.5rem;
+    }
+    .carousel-arrow-next {
+      inset-inline-end: 0.5rem;
+    }
+    .carousel-bar:hover .carousel-thumb {
+      background: rgb(23 41 56 / 45%);
+    }
   }
   @media (hover: none) and (pointer: coarse) {
     .hero {
@@ -276,11 +576,21 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     }
   }
   @media (width < 48rem) {
-    .work-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .work-carousel-track {
+      scroll-padding-inline-start: calc(6% + 0.88 * var(--container-padding-inline) - 0.375rem);
     }
-    .work-grid > :global(:nth-child(n + 3)) {
-      display: none;
+    .work-carousel-track > :global(*) {
+      scroll-snap-align: start;
+    }
+    .work-carousel-track > :global(:first-child) {
+      scroll-margin-inline-start: var(--container-padding-inline);
+    }
+    .work-carousel-track > :global(:nth-last-child(2)) {
+      scroll-snap-align: none;
+    }
+    .work-carousel-track > :global(:last-child) {
+      scroll-snap-align: end;
+      scroll-margin-inline-end: var(--container-padding-inline);
     }
     .feature {
       grid-template-columns: minmax(0, 1fr);
