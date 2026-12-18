@@ -1,8 +1,7 @@
-// サイト全体で使う文言。ここを書き換えると全ページに反映される。
-// TODO: チーム名・紹介文が決まったら差し替える
+export const SITE_TITLE = 'アルギネーター';
+export const TECHNOLOGY_NAME = '二液混合型火元ゲル化消火剤・消火システム';
 
-/** サイト名（ヘッダーと <title> に使う） */
-export const SITE_TITLE = 'Alginater';
-
-/** サイトの説明（トップページと <meta name="description"> に使う）。未定の間は空欄 */
-export const SITE_DESCRIPTION = '';
+// ホームの試作用の紹介文と日付。公開原稿に合わせて更新する。
+export const SITE_DESCRIPTION =
+  '二つの液を混ぜてできるゲルで火元を覆い、消火剤を必要な場所にとどめる方法を検討しています。';
+export const SITE_UPDATED_AT = new Date('2026-12-18');
