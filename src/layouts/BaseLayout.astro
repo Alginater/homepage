@@ -93,10 +93,11 @@ const pageTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     height: auto;
   }
   .container {
+    --container-padding-inline: 1.25rem;
     width: 100%;
     max-width: var(--max-width);
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: var(--container-padding-inline);
   }
   .muted {
     color: var(--color-muted);

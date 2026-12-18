@@ -17,8 +17,4 @@ const works = defineCollection({
     }).optional(),
   }),
 });
-const tech = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/tech' }),
-  schema: z.object({ name: z.string(), category: z.string(), level: z.string() }),
-});
-export const collections = { works, tech };
+export const collections = { works };
