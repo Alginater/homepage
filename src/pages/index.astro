@@ -1,14 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import hero from '../assets/home/hero.jpg';
-import gelDetail from '../assets/home/gel-detail.webp';
+import hero from '../assets/home/hero.png';
+import techImage from '../assets/home/tech.jpg';
 import WorkCard from '../components/WorkCard.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, TECHNOLOGY_NAME } from '../consts';
 import { getSiteWorks } from '../data/works';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const works = (await getSiteWorks()).slice(0, 3);
-const heroAlt = '表面を覆う青いゲル';
+const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図';
 ---
 
 <BaseLayout>
@@ -16,21 +16,21 @@ const heroAlt = '表面を覆う青いゲル';
     <div class="hero-copy">
       <h1 id="home-title">{SITE_TITLE}</h1>
       <p class="technology-name">{TECHNOLOGY_NAME}</p>
-      <p class="lead">{SITE_DESCRIPTION}</p>
     </div>
     <figure class="hero-figure">
       <a id="hero-image-link" class="hero-image-link" href={hero.src} aria-label="消火剤の技術イメージを拡大">
         <Image
           src={hero}
           alt={heroAlt}
-          widths={[160, 240, 360]}
-          sizes="((width < 48rem) or ((hover: none) and (pointer: coarse))) min(42vw, 27.6rem), (min-width: 960px) 460px, 50vw"
+          widths={[320, 480, 724]}
+          sizes="(width < 48rem) 100vw, ((hover: none) and (pointer: coarse)) min(42vw, 27.6rem), (min-width: 960px) 460px, 50vw"
           loading="eager"
           fetchpriority="high"
         />
       </a>
       <figcaption>消火剤の技術イメージ</figcaption>
     </figure>
+    <p class="lead">{SITE_DESCRIPTION}</p>
   </section>
 
   <dialog
@@ -52,14 +52,14 @@ const heroAlt = '表面を覆う青いゲル';
     <a class="feature" href="/tech/">
       <Image
         class="feature-image"
-        src={gelDetail}
+        src={techImage}
         alt=""
-        widths={[320, 480, 760, 960]}
+        widths={[320, 361]}
         sizes="(min-width: 960px) 370px, (min-width: 768px) 40vw, calc(100vw - 40px)"
       />
       <div class="feature-copy">
-        <h3>火元を覆うゲルの仕組み</h3>
-        <p>二つの液を組み合わせる仕組みと、試作に取り組む背景を紹介します。</p>
+        <h3>消火剤・消火方法</h3>
+        <p>研究背景と、実際の消火の原理を紹介します。</p>
       </div>
     </a>
   </section>
@@ -102,9 +102,17 @@ const heroAlt = '表面を覆う青いゲル';
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
-    align-items: center;
-    gap: clamp(1.75rem, 4.2vw, 3.25rem);
+    grid-template-areas:
+      '. image'
+      'copy image'
+      'lead image'
+      '. image';
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(1.75rem, 4.2vw, 3.25rem);
     padding-block: 1.125rem 2rem;
+  }
+  .hero-copy {
+    grid-area: copy;
   }
   .hero-copy h1 {
     margin: 0;
@@ -115,18 +123,20 @@ const heroAlt = '表面を覆う青いゲル';
   }
   .technology-name {
     margin: 1.25rem 0 0;
-    color: var(--color-accent);
+    color: #17457a;
     font-size: clamp(1rem, 1.9vw, 1.125rem);
     font-weight: 700;
     line-height: 1.65;
     overflow-wrap: anywhere;
   }
   .lead {
+    grid-area: lead;
     max-inline-size: 34ic;
     margin: 0.875rem 0 0;
     color: var(--color-muted);
   }
   .hero-figure {
+    grid-area: image;
     align-self: start;
     min-inline-size: 0;
     margin: 0;
@@ -140,8 +150,6 @@ const heroAlt = '表面を覆う青いゲル';
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
     border-radius: var(--radius);
     background: var(--color-surface);
   }
@@ -230,9 +238,11 @@ const heroAlt = '表面を覆う青いゲル';
     letter-spacing: -0.035em;
   }
   .feature-copy p {
+    display: inline-block;
     margin: 0.5rem 0 0;
     color: var(--color-muted);
     font-size: 0.9375rem;
+    text-decoration: none;
   }
   .section-heading {
     display: flex;
@@ -259,6 +269,12 @@ const heroAlt = '表面を覆う青いゲル';
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
+  @media (hover: none) and (pointer: coarse) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) min(42vw, 48%);
+      column-gap: clamp(0.75rem, 3vw, 1.5rem);
+    }
+  }
   @media (width < 48rem) {
     .work-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -270,7 +286,18 @@ const heroAlt = '表面を覆う青いゲル';
       grid-template-columns: minmax(0, 1fr);
     }
     .hero {
+      display: block;
       padding-block: 0 0.25rem;
+    }
+    .hero-figure {
+      margin-block-start: 0.75rem;
+      margin-inline: calc(-1 * var(--container-padding-inline));
+    }
+    .hero-image-link:focus-visible {
+      outline-offset: -3px;
+    }
+    .hero-figure figcaption {
+      padding-inline: var(--container-padding-inline);
     }
     .feature-image {
       block-size: auto;
@@ -279,10 +306,6 @@ const heroAlt = '表面を覆う青いゲル';
     }
   }
   @media (width < 48rem), (hover: none) and (pointer: coarse) {
-    .hero {
-      grid-template-columns: minmax(0, 1fr) min(42vw, 48%);
-      column-gap: clamp(0.75rem, 3vw, 1.5rem);
-    }
     .hero-copy h1 {
       font-size: clamp(1.25rem, 6vw, 2.75rem);
     }
@@ -290,9 +313,6 @@ const heroAlt = '表面を覆う青いゲル';
     .lead {
       margin-block-start: 0.625rem;
       font-size: 0.875rem;
-    }
-    .hero-figure img {
-      aspect-ratio: 3 / 2;
     }
     .hero-figure figcaption {
       font-size: 0.6875rem;
