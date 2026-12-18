@@ -242,6 +242,57 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     };
     bar.addEventListener('pointerup', endDrag);
     bar.addEventListener('pointercancel', endDrag);
+
+    let trackDrag: { pointerId: number; startX: number; startScroll: number; moved: boolean } | null = null;
+    let suppressClick = false;
+    track.addEventListener('dragstart', (event) => event.preventDefault());
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || maxScroll() <= 0) return;
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
+      trackDrag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScroll: track.scrollLeft,
+        moved: false,
+      };
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const dx = event.clientX - trackDrag.startX;
+      if (!trackDrag.moved) {
+        if (Math.abs(dx) < 5) return;
+        trackDrag.moved = true;
+        track.setPointerCapture(event.pointerId);
+        track.style.scrollSnapType = 'none';
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = trackDrag.startScroll - dx;
+    });
+    const endTrackDrag = (event: PointerEvent) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const wasMoved = trackDrag.moved;
+      trackDrag = null;
+      if (wasMoved) {
+        track.style.scrollSnapType = '';
+        track.classList.remove('is-dragging');
+        suppressClick = true;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+      }
+    };
+    track.addEventListener('pointerup', endTrackDrag);
+    track.addEventListener('pointercancel', endTrackDrag);
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      { capture: true },
+    );
     update();
   }
 </script>
@@ -477,9 +528,17 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     }
   }
   @media (hover: hover) and (pointer: fine) {
+    .work-carousel-track {
+      cursor: grab;
+    }
+    .work-carousel-track.is-dragging,
+    .work-carousel-track.is-dragging :global(a) {
+      cursor: grabbing;
+      user-select: none;
+    }
     .carousel-arrow {
       position: absolute;
-      inset-block-start: 50%;
+      inset-block-start: calc(50% - 0.5rem);
       z-index: 1;
       display: grid;
       place-items: center;
@@ -505,8 +564,8 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     .carousel-arrow-next {
       inset-inline-end: 0.5rem;
     }
-    .carousel-bar {
-      display: none;
+    .carousel-bar:hover .carousel-thumb {
+      background: rgb(23 41 56 / 45%);
     }
   }
   @media (hover: none) and (pointer: coarse) {
