@@ -576,6 +576,22 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     }
   }
   @media (width < 48rem) {
+    .work-carousel-track {
+      scroll-padding-inline-start: calc(6% - 0.375rem);
+    }
+    .work-carousel-track > :global(*) {
+      scroll-snap-align: start;
+    }
+    .work-carousel-track > :global(:first-child) {
+      scroll-margin-inline-start: var(--container-padding-inline);
+    }
+    .work-carousel-track > :global(:nth-last-child(2)) {
+      scroll-snap-align: none;
+    }
+    .work-carousel-track > :global(:last-child) {
+      scroll-snap-align: end;
+      scroll-margin-inline-end: var(--container-padding-inline);
+    }
     .feature {
       grid-template-columns: minmax(0, 1fr);
     }
