@@ -131,32 +131,33 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
       return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
     };
     let hidingEdge: 'prev' | 'next' | null = null;
-    let hidingTimer = 0;
-    const clearHidingEdge = () => {
+    let scrollTarget: number | null = null;
+    let scrollTimer = 0;
+    const clearScrollState = () => {
       hidingEdge = null;
-      if (hidingTimer) {
-        window.clearTimeout(hidingTimer);
-        hidingTimer = 0;
+      scrollTarget = null;
+      if (scrollTimer) {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = 0;
       }
     };
     const scrollByStep = (direction: 1 | -1) => {
       const max = maxScroll();
-      const target = track.scrollLeft + direction * step();
-      clearHidingEdge();
+      const base = scrollTarget ?? track.scrollLeft;
+      const target = Math.min(max, Math.max(0, base + direction * step()));
+      clearScrollState();
+      scrollTarget = target;
       if (direction === -1 && target <= 1) {
         hidingEdge = 'prev';
       } else if (direction === 1 && target >= max - 1) {
         hidingEdge = 'next';
       }
-      if (hidingEdge) {
-        hidingTimer = window.setTimeout(() => {
-          hidingEdge = null;
-          hidingTimer = 0;
-          requestUpdate();
-        }, 800);
-        update();
-      }
-      track.scrollBy({ left: direction * step(), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      scrollTimer = window.setTimeout(() => {
+        clearScrollState();
+        requestUpdate();
+      }, 800);
+      update();
+      track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
     };
 
     let frame = 0;
@@ -165,11 +166,11 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
       const max = maxScroll();
       const left = track.scrollLeft;
       if ((hidingEdge === 'prev' && left <= 1) || (hidingEdge === 'next' && left >= max - 1)) {
-        clearHidingEdge();
+        clearScrollState();
       }
       const focused = document.activeElement;
-      prev.hidden = left <= 1 || hidingEdge === 'prev';
-      next.hidden = left >= max - 1 || hidingEdge === 'next';
+      prev.hidden = hidingEdge !== 'next' && (left <= 1 || hidingEdge === 'prev');
+      next.hidden = hidingEdge !== 'prev' && (left >= max - 1 || hidingEdge === 'next');
       if (focused instanceof HTMLButtonElement && focused.hidden) {
         const other = focused === prev ? next : prev;
         if (!other.hidden) other.focus({ preventScroll: true });
@@ -189,8 +190,8 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     track.addEventListener(
       'scrollend',
       () => {
-        if (hidingEdge) {
-          clearHidingEdge();
+        if (hidingEdge || scrollTarget !== null) {
+          clearScrollState();
           requestUpdate();
         }
       },
@@ -199,7 +200,14 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     track.addEventListener(
       'wheel',
       () => {
-        if (hidingEdge) clearHidingEdge();
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'touchstart',
+      () => {
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
       },
       { passive: true },
     );
@@ -211,7 +219,7 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
     bar.addEventListener('pointerdown', (event) => {
       if (event.button !== 0 || maxScroll() <= 0) return;
       event.preventDefault();
-      if (hidingEdge) clearHidingEdge();
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
       const rect = thumb.getBoundingClientRect();
       if (event.clientX >= rect.left - 8 && event.clientX <= rect.right + 8) {
         drag = { pointerId: event.pointerId, startX: event.clientX, startScroll: track.scrollLeft };
