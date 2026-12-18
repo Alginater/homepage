@@ -577,7 +577,7 @@ const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕
   }
   @media (width < 48rem) {
     .work-carousel-track {
-      scroll-padding-inline-start: calc(6% - 0.375rem);
+      scroll-padding-inline-start: calc(6% + 0.88 * var(--container-padding-inline) - 0.375rem);
     }
     .work-carousel-track > :global(*) {
       scroll-snap-align: start;
