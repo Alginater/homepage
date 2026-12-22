@@ -1,10 +1,488 @@
 ---
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/home/hero.png';
+import gelPhotoImage from '../../assets/home/tech.jpg';
+import compareTableImage from '../../assets/tech/compare-table.png';
+import distCompareImage from '../../assets/tech/dist-compare.jpg';
+import wildfireTrendImage from '../../assets/tech/owid-wildfire-tree-loss.png';
+import timeCompareImage from '../../assets/tech/time-compare.jpg';
+import { TECHNOLOGY_NAME } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const title = '消火剤・消火方法';
+const pageTitle = '技術紹介';
+const pageDescription =
+  '混ぜ合わせるとゲルを形成する2種類の溶液を火元へ放水する「二液混合型火元ゲル化消火剤・消火システム」の仕組み、背景、実験による性能評価、特許情報を紹介します。';
+
+const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図';
+const wildfireTrendAlt =
+  '世界全体の森林火災による樹木被覆の喪失面積の推移（2015年〜2024年）。2015年の約500万ヘクタール台から増加傾向にあり、2023年・2024年には約1,200万〜1,400万ヘクタール近くに達している。出典：Global Forest Watch (2025) / Our World in Data（CC BY 4.0）。';
+const gelPhotoAlt = 'アルギン酸を含む溶液と塩化カルシウムを含む溶液の反応によって形成された実際のゲルの様子';
+const compareTableAlt =
+  '水、ゲル状消火剤、本発案の3者を、冷却効果・窒息効果・付着滞留性・延焼再燃抑制・指向性・散布しやすさ・浸透性・継続性・設備適応性・使用難易度・コスト・環境負荷・消火後の処理の13項目で比較した表';
+const timeCompareAlt =
+  '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、バーナー加熱から破断するまでの時間（秒）を比較した箱ひげ図（Fig. 1）。本技術（ALG）は水（WAT）の2倍以上、メチルセルロース（MS）の約1.7倍の破断時間を示している。';
+const distCompareAlt =
+  '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、一定時間内の延焼距離（mm）を比較した箱ひげ図（Fig. 2）。本技術（ALG）が最も短い延焼距離を示している。';
+
+const toc = [
+  { href: '#overview', label: '概要' },
+  { href: '#background', label: '背景' },
+  { href: '#technology', label: '本技術：ゲル「化」消火剤' },
+  { href: '#performance', label: '性能' },
+  { href: '#patent', label: '特許情報' },
+];
 ---
 
-<BaseLayout title={title}>
-  <h1>{title}</h1>
-  <p class="empty">準備中です。</p>
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <article class="tech-page">
+    <header class="page-header">
+      <p class="eyebrow">{pageTitle}</p>
+      <h1>{TECHNOLOGY_NAME}</h1>
+    </header>
+
+    <nav class="toc" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        {
+          toc.map(({ href, label }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading">概要</h2>
+      <p>
+        私たちが開発した「二液混合型火元ゲル化消火剤・消火システム」は、混ぜ合わせるとゲルを形成する2種類の溶液をそれぞれ火元へ向けて放水することで、高い消火効率と再燃防止効果を実現する技術です。主に森林火災での使用を想定しており、水源不足や再燃といった現場の課題解決を目指しています。
+      </p>
+
+      <figure class="tech-figure">
+        <a
+          class="figure-link"
+          href={heroImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={heroImage.src}
+          data-lightbox-width={heroImage.width}
+          data-lightbox-height={heroImage.height}
+          data-lightbox-alt={heroAlt}
+          data-lightbox-label="技術の運用イメージ"
+          aria-label="技術の運用イメージを拡大"
+        >
+          <Image
+            src={heroImage}
+            alt={heroAlt}
+            widths={[320, 480, 724]}
+            sizes="(min-width: 744px) 704px, calc(100vw - 40px)"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </a>
+        <figcaption>技術の運用イメージ</figcaption>
+      </figure>
+    </section>
+
+    <section id="background" aria-labelledby="background-heading">
+      <h2 id="background-heading">背景</h2>
+
+      <h3>増え続ける森林火災</h3>
+      <p>
+        近年、地球温暖化の影響もあり、森林火災による被害は増加傾向にあります。これは日本に限らず、アメリカやオーストラリアをはじめ世界的な課題として取り上げられています。大規模な森林火災は、大量の二酸化炭素を放出するだけでなく、森林面積の減少に伴う生態系の破壊や、二酸化炭素吸収量の低下といった深刻な悪影響をもたらします。そのため、人々の生活と地球環境を守るうえで、森林火災の予防に加え、発生した火災を迅速に消火して被害面積を最小限に抑える技術が求められています。
+      </p>
+
+      <figure class="tech-figure">
+        <a
+          class="figure-link"
+          href={wildfireTrendImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={wildfireTrendImage.src}
+          data-lightbox-width={wildfireTrendImage.width}
+          data-lightbox-height={wildfireTrendImage.height}
+          data-lightbox-alt={wildfireTrendAlt}
+          data-lightbox-label="世界の森林火災による樹木被覆の喪失面積の推移（2015〜2024年）"
+          aria-label="世界の森林火災による樹木被覆の喪失面積の推移グラフを拡大"
+        >
+          <Image
+            src={wildfireTrendImage}
+            alt={wildfireTrendAlt}
+            widths={[360, 640, 850]}
+            sizes="(min-width: 744px) 704px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>
+          世界の森林火災による樹木被覆の喪失面積の推移（2015〜2024年）
+          <br />
+          出典：<a href="https://ourworldindata.org/grapher/tree-cover-loss-from-wildfires?tab=line&country=~OWID_WRL"
+            >Our World in Data</a
+          >（データ：Global Forest Watch (2025)）／<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </figcaption>
+      </figure>
+
+      <h3>森林火災の消火</h3>
+      <p>森林火災の消火には、通常の建物火災などとは異なる特有の難しさがあります。</p>
+      <p>
+        例えば、水源の不足が挙げられます。消火には大量の水が必要になるため、水源の乏しい森林では、遠くの消火栓や河川などから水を補給し続けなければなりません。
+      </p>
+      <p>
+        もう一つ大きな問題として、再燃のしやすさがあります。森林火災では、目に見える炎を消しても樹木の内部に熱が残り、そこから再び燃え上がる「再燃」が大きな問題になります。通常の水はすぐに蒸発してしまうため、長期的な冷却効果や窒息効果を得ることが難しいのです。
+      </p>
+
+      <h3>既存のゲル状消火剤とその課題</h3>
+      <p>
+        こうした課題への対策として、これまで「ゲル状消火剤」が研究されてきました。水の代わりにゲルを散布することで、水分の蒸発を抑え、木材の表面を効率的に覆って高い消火効率を狙うものです。
+      </p>
+      <p>
+        しかし、ゲル状消火剤は粘性が高いため、保管や輸送、継続的な放水が難しく、既存の消防設備との相性も良くありません。さらに、取り扱いに特別な訓練が求められることなどから、広く実用化されるには至っていません。
+      </p>
+    </section>
+
+    <section id="technology" aria-labelledby="technology-heading">
+      <h2 id="technology-heading">本技術：ゲル「化」消火剤</h2>
+      <p>
+        そこで私たちは、火元に届くまでは水のように扱え、火元ではゲルとして機能する消火剤を開発しました。これにより、水の扱いやすさとゲルの高い消火性能を併せ持つ消火システムを実現しています。
+      </p>
+
+      <figure class="tech-figure tech-figure-chart">
+        <a
+          class="figure-link"
+          href={compareTableImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={compareTableImage.src}
+          data-lightbox-width={compareTableImage.width}
+          data-lightbox-height={compareTableImage.height}
+          data-lightbox-alt={compareTableAlt}
+          data-lightbox-label="本技術とゲル状消火剤、水の比較"
+          aria-label="本技術とゲル状消火剤、水の比較表を拡大"
+        >
+          <Image
+            src={compareTableImage}
+            alt={compareTableAlt}
+            widths={[360, 640, 960, 1156]}
+            sizes="(min-width: 600px) 544px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>本技術とゲル状消火剤、水の比較</figcaption>
+      </figure>
+
+      <h3>仕組みと特徴</h3>
+      <p>
+        本技術の核となるのは、<strong>アルギン酸</strong>という物質です。アルギン酸は、食品用の増粘剤や人工いくらなどにも用いられる多糖類の一種で、カルシウムイオンと反応して丈夫なゲルを形成する性質を持ちます。
+      </p>
+      <p>
+        本技術では、アルギン酸を含む溶液と塩化カルシウムを含む溶液を別々に放水し、火元で混合させます。これにより、既存の設備を大きく変更することなく、水と同じような使い心地でゲルと同等の消火性能を発揮できます。また、2液を混合するタイミングを調整できるため、あらかじめ樹木へ水分を十分に浸透させてからゲル化させるといった柔軟な運用も可能です。
+      </p>
+      <p>
+        また、アルギン酸は廃棄海藻から生産される生分解性物質であり、製造や散布に伴う環境負荷を低減することが可能になります。
+      </p>
+
+      <figure class="tech-figure tech-figure-photo">
+        <a
+          class="figure-link"
+          href={gelPhotoImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={gelPhotoImage.src}
+          data-lightbox-width={gelPhotoImage.width}
+          data-lightbox-height={gelPhotoImage.height}
+          data-lightbox-alt={gelPhotoAlt}
+          data-lightbox-label="実際のゲルの様子"
+          aria-label="実際のゲルの様子を拡大"
+        >
+          <Image
+            src={gelPhotoImage}
+            alt={gelPhotoAlt}
+            widths={[320, 361]}
+            sizes="(min-width: 440px) 361px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>実際のゲルの様子</figcaption>
+      </figure>
+    </section>
+
+    <section id="performance" aria-labelledby="performance-heading">
+      <h2 id="performance-heading">性能</h2>
+      <p>
+        本技術の性能を確かめるため、小スケールでの比較実験を行いました。実験では、何も塗布しない木材（DRY）、水に浸した木材（WAT）、ゲル状消火剤の代表としてメチルセルロースを塗布した木材（MS）、そして本技術のゲル化消火剤を塗布した木材（ALG）の4種類を用いました。
+      </p>
+
+      <h3>燃焼防止効果の測定</h3>
+      <p>
+        炎にさらされた際に消火剤がどれだけ木材を保護できるかを検証するため、各木材の中心にバーナーの火を当て、破断するまでの時間を測定しました。結果をFig. 1に示します。本技術では、破断するまでの時間が水と比べて2倍以上、ゲル状消火剤と比べても1.7倍程度長くなりました。
+      </p>
+
+      <figure class="tech-figure tech-figure-chart">
+        <a
+          class="figure-link"
+          href={timeCompareImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={timeCompareImage.src}
+          data-lightbox-width={timeCompareImage.width}
+          data-lightbox-height={timeCompareImage.height}
+          data-lightbox-alt={timeCompareAlt}
+          data-lightbox-label="Fig. 1 群別の破断時間"
+          aria-label="Fig. 1 群別の破断時間のグラフを拡大"
+        >
+          <Image
+            src={timeCompareImage}
+            alt={timeCompareAlt}
+            widths={[360, 640, 960]}
+            sizes="(min-width: 600px) 544px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>DRY：無塗布 ／ WAT：水 ／ MS：メチルセルロース ／ ALG：本技術</figcaption>
+      </figure>
+
+      <h3>延焼防止効果の測定</h3>
+      <p>
+        消火剤が延焼を防ぐ能力を検証するため、木材の露出した端に着火し、一定時間の間に炎によって焦げた距離を測定しました。結果をFig. 2に示します。この実験でも、本技術が最も高い延焼防止効果を示しました。
+      </p>
+
+      <figure class="tech-figure tech-figure-chart">
+        <a
+          class="figure-link"
+          href={distCompareImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={distCompareImage.src}
+          data-lightbox-width={distCompareImage.width}
+          data-lightbox-height={distCompareImage.height}
+          data-lightbox-alt={distCompareAlt}
+          data-lightbox-label="Fig. 2 群別の延焼距離"
+          aria-label="Fig. 2 群別の延焼距離のグラフを拡大"
+        >
+          <Image
+            src={distCompareImage}
+            alt={distCompareAlt}
+            widths={[360, 640, 960]}
+            sizes="(min-width: 600px) 544px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>DRY：無塗布 ／ WAT：水 ／ MS：メチルセルロース ／ ALG：本技術</figcaption>
+      </figure>
+    </section>
+
+    <section id="patent" aria-labelledby="patent-heading">
+      <h2 id="patent-heading">特許情報</h2>
+      <ul class="sources">
+        <li>
+          <a href="https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7953804/15/ja">特許第7953804号（J-PlatPat）</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+
+  <dialog id="tech-image-dialog" class="image-dialog" aria-label="拡大画像">
+    <form method="dialog">
+      <button type="submit" aria-label="閉じる">×</button>
+    </form>
+    <img id="tech-image-dialog-img" src="" alt="" decoding="async" />
+  </dialog>
 </BaseLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#tech-image-dialog');
+  const dialogImg = document.querySelector<HTMLImageElement>('#tech-image-dialog-img');
+  const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-trigger]');
+  let lastTrigger: HTMLAnchorElement | null = null;
+
+  if (dialog && dialogImg && typeof dialog.showModal === 'function') {
+    triggers.forEach((trigger) => {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+        const src = trigger.dataset.lightboxSrc;
+        const width = Number(trigger.dataset.lightboxWidth);
+        const height = Number(trigger.dataset.lightboxHeight);
+        const alt = trigger.dataset.lightboxAlt ?? '';
+        const label = trigger.dataset.lightboxLabel ?? '拡大画像';
+        if (!src || !width || !height) return;
+
+        event.preventDefault();
+        lastTrigger = trigger;
+        dialog.setAttribute('aria-label', label);
+        dialog.style.setProperty('--image-ratio', String(width / height));
+        dialogImg.src = src;
+        dialogImg.width = width;
+        dialogImg.height = height;
+        dialogImg.alt = alt;
+        dialog.showModal();
+      });
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      lastTrigger?.focus({ preventScroll: true });
+      lastTrigger = null;
+    });
+  }
+</script>
+
+<style>
+  .tech-page {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+  }
+  .page-header {
+    margin-block-end: 1.5rem;
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .page-header h1 {
+    margin: 0.375rem 0 0;
+    font-size: clamp(1.5rem, 3.8vw, 2.125rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .toc {
+    margin-block: 1.5rem 2.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  .toc-title {
+    margin: 0 0 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .toc ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem 1.25rem;
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .toc a {
+    text-underline-offset: 0.2em;
+  }
+  section {
+    margin-block-start: clamp(2.5rem, 5vw, 3.25rem);
+  }
+  section:first-of-type {
+    margin-block-start: 0;
+  }
+  h2 {
+    margin: 0 0 1rem;
+    padding-block-end: 0.375rem;
+    border-block-end: 1px solid var(--color-border);
+    font-size: clamp(1.3rem, 2.6vw, 1.625rem);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+  }
+  h3 {
+    margin: 1.75rem 0 0.625rem;
+    font-size: clamp(1.0625rem, 2vw, 1.2rem);
+    font-weight: 700;
+  }
+  p {
+    margin: 0.875rem 0 0;
+  }
+  h2 + p,
+  h3 + p {
+    margin-block-start: 0;
+  }
+  .tech-figure {
+    margin: 1.5rem 0 0;
+  }
+  .tech-figure-chart {
+    max-inline-size: 34rem;
+    margin-inline: auto;
+  }
+  .tech-figure-photo {
+    max-inline-size: 24rem;
+    margin-inline: auto;
+  }
+  .figure-link {
+    display: block;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    cursor: zoom-in;
+  }
+  .figure-link:hover {
+    border-color: var(--color-accent);
+  }
+  .figure-link img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 4px;
+  }
+  .tech-figure figcaption {
+    margin-block-start: 0.5rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .sources {
+    margin-block: 0.75rem 0;
+    padding-inline-start: 1.5rem;
+    overflow-wrap: anywhere;
+  }
+  .image-dialog {
+    inline-size: min(calc(100% - 2rem), 58rem, calc((100dvh - 2rem) * var(--image-ratio)));
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
+  }
+  .image-dialog::backdrop {
+    background: rgb(13 25 37 / 78%);
+  }
+  .image-dialog form {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    margin: 0;
+  }
+  .image-dialog button {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgb(0 0 0 / 70%);
+    font: inherit;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 3px rgb(255 255 255 / 85%);
+    cursor: pointer;
+  }
+  .image-dialog button:focus-visible {
+    outline-color: white;
+    outline-offset: -2px;
+  }
+  .image-dialog img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+  }
+  @media (width < 48rem) {
+    .toc {
+      padding: 0.875rem 1rem;
+    }
+    .figure-link {
+      padding: 0.5rem;
+    }
+  }
+</style>
