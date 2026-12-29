@@ -4,6 +4,7 @@ import heroImage from '../../assets/home/hero.png';
 import gelPhotoImage from '../../assets/home/tech.jpg';
 import compareTableImage from '../../assets/tech/compare-table.png';
 import distCompareImage from '../../assets/tech/dist-compare.jpg';
+import extinguishingCompareImage from '../../assets/tech/jitsuyou.png';
 import wildfireTrendImage from '../../assets/tech/owid-wildfire-tree-loss.png';
 import timeCompareImage from '../../assets/tech/time-compare.jpg';
 import { TECHNOLOGY_NAME } from '../../consts';
@@ -11,7 +12,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const pageTitle = '技術紹介';
 const pageDescription =
-  '混ぜ合わせるとゲルを形成する2種類の溶液を火元へ放水する「二液混合型火元ゲル化消火剤・消火システム」の仕組み、背景、実験による性能評価、特許情報を紹介します。';
+  '混ぜ合わせるとゲルを形成する2種類の溶液を火元へ放水する「二液混合型火元ゲル化消火剤・消火システム」の仕組み、背景、実験による性能評価を紹介します。';
 
 const heroAlt = '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図';
 const wildfireTrendAlt =
@@ -23,13 +24,14 @@ const timeCompareAlt =
   '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、バーナー加熱から破断するまでの時間（秒）を比較した箱ひげ図（Fig. 1）。本技術（ALG）は水（WAT）の2倍以上、メチルセルロース（MS）の約1.7倍の破断時間を示している。';
 const distCompareAlt =
   '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、一定時間内の延焼距離（mm）を比較した箱ひげ図（Fig. 2）。本技術（ALG）が最も短い延焼距離を示している。';
+const extinguishingCompareAlt =
+  '水と本技術（アルギン酸）について、各散布量で3回中完全に消火できた回数を比較した表（Fig. 3）。水は300 mLで2回、250 mL以下で0回。アルギン酸は300〜125 mLで3回、100 mLで2回。';
 
 const toc = [
   { href: '#overview', label: '概要' },
   { href: '#background', label: '背景' },
-  { href: '#technology', label: '本技術：ゲル「化」消火剤' },
-  { href: '#performance', label: '性能' },
-  { href: '#patent', label: '特許情報' },
+  { href: '#technology', label: '本技術' },
+  { href: '#performance', label: '性能比較' },
 ];
 ---
 
@@ -203,7 +205,7 @@ const toc = [
     <section id="performance" aria-labelledby="performance-heading">
       <h2 id="performance-heading">性能</h2>
       <p>
-        本技術の性能を確かめるため、小スケールでの比較実験を行いました。実験では、何も塗布しない木材（DRY）、水に浸した木材（WAT）、ゲル状消火剤の代表としてメチルセルロースを塗布した木材（MS）、そして本技術のゲル化消火剤を塗布した木材（ALG）の4種類を用いました。
+        本技術の性能を確かめるために行った、小スケールでの比較実験を示します。実験では、何も塗布しない木材（DRY）、水に浸した木材（WAT）、ゲル状消火剤の代表としてメチルセルロースを塗布した木材（MS）、そして本技術のゲル化消火剤を塗布した木材（ALG）の4種類を用いました。
       </p>
 
       <h3>燃焼防止効果の測定</h3>
@@ -259,15 +261,42 @@ const toc = [
         </a>
         <figcaption>DRY：無塗布 ／ WAT：水 ／ MS：メチルセルロース ／ ALG：本技術</figcaption>
       </figure>
-    </section>
 
-    <section id="patent" aria-labelledby="patent-heading">
-      <h2 id="patent-heading">特許情報</h2>
-      <ul class="sources">
-        <li>
-          <a href="https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7953804/15/ja">特許第7953804号（J-PlatPat）</a>
-        </li>
-      </ul>
+      <h3>消火性能の比較</h3>
+      <p>
+        実際の火災を消火する能力を評価するため、<u>消火器の技術上の規格を定める省令第3条</u>（<a
+          href="https://laws.e-gov.go.jp/document?lawid=339M50000008027">e-Gov法令検索</a
+        >、2026年12月30日参照）を参考に性能試験を行いました。試験では、まず木材を井桁に組んで点火し、3分間置いて火勢を十分に強めました。そこへ、水と本技術の消火剤をそれぞれ同体積で散布し、消火を行いました。残炎がないことを確認した後、森林火災における強い気流を再現した風をブロワーで2分間送り続け、再燃しなければ完全消火と判定しました。
+      </p>
+      <p>
+        結果をFig. 3に示します。表の2・3列目の数値は、3回の試行のうち完全に消火できた回数を示しています。本技術は、水と比べて3分の1程度の量で消火を達成しました。
+      </p>
+
+      <figure class="tech-figure tech-figure-chart">
+        <a
+          class="figure-link"
+          href={extinguishingCompareImage.src}
+          data-lightbox-trigger
+          data-lightbox-src={extinguishingCompareImage.src}
+          data-lightbox-width={extinguishingCompareImage.width}
+          data-lightbox-height={extinguishingCompareImage.height}
+          data-lightbox-alt={extinguishingCompareAlt}
+          data-lightbox-label="Fig. 3 消火性能の比較"
+          aria-label="Fig. 3 消火性能の比較表を拡大"
+        >
+          <Image
+            src={extinguishingCompareImage}
+            alt={extinguishingCompareAlt}
+            widths={[360, 529]}
+            sizes="(min-width: 600px) 529px, calc(100vw - 40px)"
+          />
+        </a>
+        <figcaption>Fig. 3 散布量ごとの完全消火回数（各3回試行）</figcaption>
+      </figure>
+
+      <p>
+        以上の実験から、本技術は水や既存のゲル状消火剤と比べて高い燃焼防止・延焼防止効果を持ち、水より少ない量で再燃を抑えながら消火できることが示されました。これらの特性は、水源の確保が難しく再燃が課題となる森林火災の現場において、より迅速かつ効率的な消火につながるものと考えています。
+      </p>
     </section>
   </article>
 
@@ -388,12 +417,18 @@ const toc = [
   p {
     margin: 0.875rem 0 0;
   }
+  p u {
+    text-underline-offset: 0.2em;
+  }
   h2 + p,
   h3 + p {
     margin-block-start: 0;
   }
   .tech-figure {
     margin: 1.5rem 0 0;
+  }
+  .tech-figure + p {
+    margin-block-start: 1.75rem;
   }
   .tech-figure-chart {
     max-inline-size: 34rem;
@@ -426,11 +461,6 @@ const toc = [
     font-size: 0.8125rem;
     line-height: 1.6;
     text-align: center;
-  }
-  .sources {
-    margin-block: 0.75rem 0;
-    padding-inline-start: 1.5rem;
-    overflow-wrap: anywhere;
   }
   .image-dialog {
     inline-size: min(calc(100% - 2rem), 58rem, calc((100dvh - 2rem) * var(--image-ratio)));
