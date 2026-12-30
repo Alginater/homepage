@@ -7,7 +7,7 @@ sources:
   - label: "FY2026 Fire and Disaster Management Science and Technology Awards (Japanese)"
     url: "https://nrifd.fdma.go.jp/exchange_collaborate/hyosho/hyosho_r08/index.html"
 thumbnail:
-  image: ../../../assets/works/shobo.jpg
+  image: ../../../assets/achievements/shobo.jpg
   alt: "The venue of the 74th National Fire-Defense Engineers’ Conference"
 ---
 

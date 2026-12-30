@@ -1,6 +1,6 @@
 ---
-import WorkCard from '../components/WorkCard.astro';
-import { getSiteWorks } from '../data/works';
+import AchievementCard from '../components/AchievementCard.astro';
+import { getSiteAchievements } from '../data/achievements';
 import type { Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const works = await getSiteWorks(locale);
+const achievements = await getSiteAchievements(locale);
 const pageTitle = locale === 'en' ? 'Achievements' : '実績';
 const emptyText = locale === 'en' ? 'Coming soon.' : '実績は準備中です。';
 ---
@@ -17,9 +17,9 @@ const emptyText = locale === 'en' ? 'Coming soon.' : '実績は準備中です�
 <BaseLayout title={pageTitle} locale={locale}>
   <h1>{pageTitle}</h1>
   {
-    works.length > 0 ? (
+    achievements.length > 0 ? (
       <div class="grid">
-        {works.map((work) => <WorkCard work={work} heading="h2" locale={locale} />)}
+        {achievements.map((achievement) => <AchievementCard achievement={achievement} heading="h2" locale={locale} />)}
       </div>
     ) : (
       <p class="empty">{emptyText}</p>

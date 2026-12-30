@@ -7,7 +7,7 @@ sources:
   - label: "キャンパスベンチャーグランプリ第23回東京大会"
     url: "https://cvg.nikkan.co.jp/results-2026#tokyo"
 thumbnail:
-  image: ../../assets/works/cvg.jpg
+  image: ../../assets/achievements/cvg.jpg
   alt: "キャンパスベンチャーグランプリ東京大会の写真"
 ---
 

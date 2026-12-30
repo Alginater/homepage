@@ -3,7 +3,7 @@
 技術・実績を紹介する、3人チームのホームページ。
 Astro で静的サイトを生成し、Cloudflare Workers の静的アセット機能で配信する。
 
-AI エージェント向けの指示はこのファイルにまとめる。`CLAUDE.md` は Claude Code 用にこのファイルを読み込む（`@AGENTS.md`）だけなので、内容の変更はこのファイルに対して行う。
+AI エージェント向けの指示はこのファイルにまとめる（Claude Code を含む各 AI エージェントがこのファイルを読み込む）。
 
 詳しい手順と背景は **`docs/運用手順書.md`**（以下「手順書」）にある。設定の変更やトラブル対応の前に、該当する章を読むこと。
 
@@ -36,16 +36,16 @@ AI エージェント向けの指示はこのファイルにまとめる。`CLAU
 
 ```
 src/
-  assets/           画像（home/ ホーム用、works/ 実績用）
-  components/       共通コンポーネント
+  assets/               画像（home/ ホーム用、achievements/ 実績用）
+  components/           共通コンポーネント
   content/
-    works/          実績（1件 = 1ファイル）
-    tech/           未使用（.gitkeep のみ。コレクション未定義）
-  data/works.ts     実績の取得・並び替え
-  layouts/          共通レイアウト
-  pages/            index.astro, achievements/（一覧・詳細）, tech/, members/, contact/, en/, 404.astro
-  consts.ts         サイト名などの定数
-  content.config.ts コンテンツのスキーマ
+    achievements/       実績（1件 = 1ファイル）
+    tech/               未使用（.gitkeep のみ。コレクション未定義）
+  data/achievements.ts  実績の取得・並び替え
+  layouts/              共通レイアウト
+  pages/                index.astro, achievements/（一覧・詳細）, tech/, members/, contact/, en/, 404.astro
+  consts.ts             サイト名などの定数
+  content.config.ts     コンテンツのスキーマ
 docs/               手順書・設計資料
 .github/workflows/  ci.yml（PR 時のチェックのみ）
 .claude/            Claude Code の共有設定（危険な操作の禁止設定）
@@ -149,7 +149,7 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 
 ## コンテンツのルール
 
-- 実績は `src/content/works/` に Markdown で置く（1件 = 1ファイル）。画像は `src/assets/works/` に置く
+- 実績は `src/content/achievements/` に Markdown で置く（1件 = 1ファイル）。画像は `src/assets/achievements/` に置く
 - フロントマターは `src/content.config.ts` のスキーマに従う
   - `title`, `date`, `summary`, `tags`（文字列の配列）, `sources`（`label` と `url` の組の配列）, `thumbnail`（任意。`image` と `alt`）
 - 技術ページの内容は `src/pages/tech/index.astro` に直接書かれている（コレクションは未使用）

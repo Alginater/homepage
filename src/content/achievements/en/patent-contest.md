@@ -9,7 +9,7 @@ sources:
   - label: "Tokkyo, the Japan Patent Office's public relations magazine, Vol. 69 (Japanese)"
     url: "https://www.jpo.go.jp/news/koho/kohoshi/vol69/01_page1.html"
 thumbnail:
-  image: ../../../assets/works/patent-contest.jpg
+  image: ../../../assets/achievements/patent-contest.jpg
   alt: "The three team members together at the FY2025 Patent Contest award ceremony"
 ---
 

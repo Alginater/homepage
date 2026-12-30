@@ -7,7 +7,7 @@ sources:
   - label: "Techno-Ai (Japanese)"
     url: "https://www.khc.or.jp/ology/"
 thumbnail:
-  image: ../../../assets/works/technoai.jpg
+  image: ../../../assets/achievements/technoai.jpg
   alt: "The runner-up plaque for the Techno-Ai 2026 University Division and a ceremonial prize envelope"
 ---
 

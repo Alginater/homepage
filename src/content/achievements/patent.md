@@ -7,7 +7,7 @@ sources:
   - label: "特許第7953804号"
     url: "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7953804/15/ja"
 thumbnail:
-  image: ../../assets/works/patent-certificate.jpg
+  image: ../../assets/achievements/patent-certificate.jpg
   alt: "特許第7953804号の特許証（本紙と続葉）"
 ---
 

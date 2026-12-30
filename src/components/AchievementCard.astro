@@ -2,24 +2,24 @@
 // 実績1件分のカード（トップページと実績一覧で使う）
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { getWorkFallback, getWorkSlug } from '../data/works';
+import { getAchievementFallback, getAchievementSlug } from '../data/achievements';
 import { getLocalizedPath, resolveLocale, type Locale } from '../i18n';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-  work: CollectionEntry<'works'>;
+  achievement: CollectionEntry<'achievements'>;
   heading?: 'h2' | 'h3';
   locale?: Locale;
 }
 
-const { work, heading: Heading = 'h3' } = Astro.props;
+const { achievement, heading: Heading = 'h3' } = Astro.props;
 const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
-const { title, date, tags, thumbnail } = work.data;
-const slug = getWorkSlug(work);
+const { title, date, tags, thumbnail } = achievement.data;
+const slug = getAchievementSlug(achievement);
 const detailPath = getLocalizedPath(`/achievements/${slug.split('/').map(encodeURIComponent).join('/')}/`, locale);
-const [openingParagraph = ''] = (work.body ?? '').trim().split(/\r?\n\s*\r?\n/, 1);
-const excerpt = locale === 'en' ? work.data.summary : openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-const fallback = getWorkFallback(locale);
+const [openingParagraph = ''] = (achievement.body ?? '').trim().split(/\r?\n\s*\r?\n/, 1);
+const excerpt = locale === 'en' ? achievement.data.summary : openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const fallback = getAchievementFallback(locale);
 ---
 
 <article class="card">

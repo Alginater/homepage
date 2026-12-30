@@ -9,7 +9,7 @@ sources:
   - label: "特許庁広報誌「とっきょ」 Vol. 69"
     url: "https://www.jpo.go.jp/news/koho/kohoshi/vol69/01_page1.html"
 thumbnail:
-  image: ../../assets/works/patent-contest.jpg
+  image: ../../assets/achievements/patent-contest.jpg
   alt: "令和7年度パテントコンテストの表彰式会場で撮影した3人の集合写真"
 ---
 

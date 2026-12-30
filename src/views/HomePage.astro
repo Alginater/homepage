@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import hero from '../assets/home/hero.png';
 import techImage from '../assets/home/tech.jpg';
-import WorkCard from '../components/WorkCard.astro';
+import AchievementCard from '../components/AchievementCard.astro';
 import { SITE_META } from '../consts';
-import { getSiteWorks } from '../data/works';
+import { getSiteAchievements } from '../data/achievements';
 import { getLocalizedPath, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -14,7 +14,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const meta = SITE_META[locale];
-const works = (await getSiteWorks(locale)).slice(0, 6);
+const achievements = (await getSiteAchievements(locale)).slice(0, 6);
 
 const copy =
   locale === 'en'
@@ -27,11 +27,11 @@ const copy =
         techSectionTitle: 'Technology',
         techFeatureTitle: 'How the Agent Works',
         techFeatureDesc: 'Explore the research behind our system and how it puts out fires.',
-        worksSectionTitle: 'Recent Achievements',
-        worksSectionLink: 'View all achievements',
-        prevWorkAria: 'Show previous achievement',
-        nextWorkAria: 'Show next achievement',
-        emptyWorks: 'Coming soon.',
+        achievementsSectionTitle: 'Recent Achievements',
+        achievementsSectionLink: 'View all achievements',
+        prevAchievementAria: 'Show previous achievement',
+        nextAchievementAria: 'Show next achievement',
+        emptyAchievements: 'Coming soon.',
       }
     : {
         heroAlt: '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図',
@@ -41,15 +41,15 @@ const copy =
         techSectionTitle: '技術紹介',
         techFeatureTitle: '消火剤・消火方法',
         techFeatureDesc: '研究背景と、実際の消火の原理を紹介します。',
-        worksSectionTitle: '最近の実績',
-        worksSectionLink: '実績一覧',
-        prevWorkAria: '前の実績を表示',
-        nextWorkAria: '次の実績を表示',
-        emptyWorks: '実績は準備中です。',
+        achievementsSectionTitle: '最近の実績',
+        achievementsSectionLink: '実績一覧',
+        prevAchievementAria: '前の実績を表示',
+        nextAchievementAria: '次の実績を表示',
+        emptyAchievements: '実績は準備中です。',
       };
 
 const techHref = getLocalizedPath('/tech/', locale);
-const worksHref = getLocalizedPath('/achievements/', locale);
+const achievementsHref = getLocalizedPath('/achievements/', locale);
 ---
 
 <BaseLayout locale={locale}>
@@ -105,22 +105,22 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     </a>
   </section>
 
-  <section class="home-section" aria-labelledby="works-title">
+  <section class="home-section" aria-labelledby="achievements-title">
     <div class="section-heading">
-      <h2 id="works-title">{copy.worksSectionTitle}</h2>
-      <a class="section-link" href={worksHref}>{copy.worksSectionLink}</a>
+      <h2 id="achievements-title">{copy.achievementsSectionTitle}</h2>
+      <a class="section-link" href={achievementsHref}>{copy.achievementsSectionLink}</a>
     </div>
-    {works.length > 0 ? (
-      <div class="work-carousel" data-work-carousel>
-        <div class="work-carousel-track" data-carousel-track>
-          {works.map((work) => <WorkCard work={work} locale={locale} />)}
+    {achievements.length > 0 ? (
+      <div class="achievement-carousel" data-achievement-carousel>
+        <div class="achievement-carousel-track" data-carousel-track>
+          {achievements.map((achievement) => <AchievementCard achievement={achievement} locale={locale} />)}
         </div>
-        <button type="button" class="carousel-arrow carousel-arrow-prev" data-carousel-prev aria-label={copy.prevWorkAria} hidden>
+        <button type="button" class="carousel-arrow carousel-arrow-prev" data-carousel-prev aria-label={copy.prevAchievementAria} hidden>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
             <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
-        <button type="button" class="carousel-arrow carousel-arrow-next" data-carousel-next aria-label={copy.nextWorkAria} hidden>
+        <button type="button" class="carousel-arrow carousel-arrow-next" data-carousel-next aria-label={copy.nextAchievementAria} hidden>
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
             <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -130,7 +130,7 @@ const worksHref = getLocalizedPath('/achievements/', locale);
         </div>
       </div>
     ) : (
-      <p class="empty">{copy.emptyWorks}</p>
+      <p class="empty">{copy.emptyAchievements}</p>
     )}
   </section>
 </BaseLayout>
@@ -153,7 +153,7 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     imageDialog.addEventListener('close', () => imageLink.focus({ preventScroll: true }));
   }
 
-  const carousel = document.querySelector<HTMLElement>('[data-work-carousel]');
+  const carousel = document.querySelector<HTMLElement>('[data-achievement-carousel]');
   if (carousel) setupCarousel(carousel);
 
   function setupCarousel(carousel: HTMLElement) {
@@ -541,10 +541,10 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     font-weight: 700;
     text-underline-offset: 0.2em;
   }
-  .work-carousel {
+  .achievement-carousel {
     position: relative;
   }
-  .work-carousel-track {
+  .achievement-carousel-track {
     display: flex;
     gap: 0.75rem;
     /* mobile: bleed to the screen edges so neighbours peek; padding keeps focus outline (2px+3px) from clipping */
@@ -555,13 +555,13 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
   }
-  .work-carousel[data-enhanced] .work-carousel-track {
+  .achievement-carousel[data-enhanced] .achievement-carousel-track {
     scrollbar-width: none;
   }
-  .work-carousel[data-enhanced] .work-carousel-track::-webkit-scrollbar {
+  .achievement-carousel[data-enhanced] .achievement-carousel-track::-webkit-scrollbar {
     display: none;
   }
-  .work-carousel-track > :global(*) {
+  .achievement-carousel-track > :global(*) {
     flex: 0 0 44%;
     scroll-snap-align: center;
   }
@@ -598,22 +598,22 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     display: none;
   }
   @media (width >= 48rem) {
-    .work-carousel-track {
+    .achievement-carousel-track {
       gap: 1rem;
       margin-inline: -0.375rem;
       padding-inline: 0.375rem;
     }
-    .work-carousel-track > :global(*) {
+    .achievement-carousel-track > :global(*) {
       flex-basis: calc((100% - 2rem) / 3.3);
     }
   }
   @media (hover: hover) and (pointer: fine) {
-    .work-carousel-track {
+    .achievement-carousel-track {
       cursor: grab;
       scroll-snap-type: none;
     }
-    .work-carousel-track.is-dragging,
-    .work-carousel-track.is-dragging :global(a) {
+    .achievement-carousel-track.is-dragging,
+    .achievement-carousel-track.is-dragging :global(a) {
       cursor: grabbing;
       user-select: none;
     }
@@ -656,19 +656,19 @@ const worksHref = getLocalizedPath('/achievements/', locale);
     }
   }
   @media (width < 48rem) {
-    .work-carousel-track {
+    .achievement-carousel-track {
       scroll-padding-inline-start: calc(6% + 0.88 * var(--container-padding-inline) - 0.375rem);
     }
-    .work-carousel-track > :global(*) {
+    .achievement-carousel-track > :global(*) {
       scroll-snap-align: start;
     }
-    .work-carousel-track > :global(:first-child) {
+    .achievement-carousel-track > :global(:first-child) {
       scroll-margin-inline-start: var(--container-padding-inline);
     }
-    .work-carousel-track > :global(:nth-last-child(2)) {
+    .achievement-carousel-track > :global(:nth-last-child(2)) {
       scroll-snap-align: none;
     }
-    .work-carousel-track > :global(:last-child) {
+    .achievement-carousel-track > :global(:last-child) {
       scroll-snap-align: end;
       scroll-margin-inline-end: var(--container-padding-inline);
     }

@@ -7,7 +7,7 @@ sources:
   - label: "テクノ愛2026"
     url: "https://www.khc.or.jp/ology/"
 thumbnail:
-  image: ../../assets/works/technoai.jpg
+  image: ../../assets/achievements/technoai.jpg
   alt: "テクノ愛2026 大学の部 準グランプリの盾と目録の写真"
 ---
 
