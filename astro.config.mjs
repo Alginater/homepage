@@ -19,6 +19,7 @@ const localized404 = {
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://www.alginator.workers.dev',
   integrations: [localized404],
   i18n: {
     defaultLocale: 'ja',
