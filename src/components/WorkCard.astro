@@ -130,6 +130,14 @@ const fallback = getWorkFallback(locale);
   :global(:lang(en)) .excerpt {
     overflow-wrap: break-word;
   }
+  /* 英語の見出しは文字数が多く、2列表示では2行に収まりにくい */
+  @media (width < 48rem) {
+    :global(:lang(en)) h2,
+    :global(:lang(en)) h3 {
+      min-block-size: 3lh;
+      -webkit-line-clamp: 3;
+    }
+  }
   .tags {
     display: flex;
     flex-wrap: wrap;

@@ -1,14 +1,14 @@
 ---
-title: "Received the Excellence Award at the Fire and Disaster Management Science and Technology Awards"
+title: "Excellence Award from Japan's Fire and Disaster Management Agency"
 date: 2026-11-19
-summary: "Received the Excellence Award in the General Division for Development and Improvement of Firefighting and Disaster Prevention Equipment."
+summary: "We received an Excellence Award in the General Division for the development and improvement of firefighting and disaster prevention equipment."
 tags: []
 sources:
   - label: "FY2026 Fire and Disaster Management Science and Technology Awards (Japanese)"
     url: "https://nrifd.fdma.go.jp/exchange_collaborate/hyosho/hyosho_r08/index.html"
 thumbnail:
   image: ../../../assets/works/shobo.jpg
-  alt: "Photo of the venue for the 74th National Fire Engineers Conference"
+  alt: "The venue of the 74th National Conference of Fire Engineers"
 ---
 
-At the award ceremony for the Fire and Disaster Management Science and Technology Awards, hosted by the Fire and Disaster Management Agency (FDMA), we received the Excellence Award in the General Division (Development and Improvement of Firefighting and Disaster Prevention Equipment). Being recognized by professionals actively engaged in firefighting operations is deeply gratifying and encouraging. We will continue working toward practical implementation.
+We received an Excellence Award at the Fire and Disaster Management Science and Technology Awards, organized by Japan's Fire and Disaster Management Agency (FDMA), in the General Division for the development and improvement of firefighting and disaster prevention equipment. We are honored and delighted that our work has been recognized by professionals who fight fires on the front line. We will continue working to bring our technology into practical use.

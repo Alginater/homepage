@@ -3,10 +3,12 @@ import { Image } from 'astro:assets';
 import heroImage from '../assets/home/hero.png';
 import gelPhotoImage from '../assets/home/tech.jpg';
 import compareTableImage from '../assets/tech/compare-table.png';
-import distCompareImage from '../assets/tech/dist-compare.jpg';
+import distCompareEnImage from '../assets/tech/dist-compare-en.jpg';
+import distCompareJaImage from '../assets/tech/dist-compare.jpg';
 import extinguishingCompareImage from '../assets/tech/jitsuyou.png';
 import wildfireTrendImage from '../assets/tech/owid-wildfire-tree-loss.png';
-import timeCompareImage from '../assets/tech/time-compare.jpg';
+import timeCompareEnImage from '../assets/tech/time-compare-en.jpg';
+import timeCompareJaImage from '../assets/tech/time-compare.jpg';
 import { SITE_META } from '../consts';
 import type { Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -19,33 +21,34 @@ const { locale } = Astro.props;
 const technologyName = SITE_META[locale].technologyName;
 
 const isEn = locale === 'en';
+// 英語版は、画像に焼き込まれた日本語の図題を除いたグラフを使う
+const timeCompareImage = isEn ? timeCompareEnImage : timeCompareJaImage;
+const distCompareImage = isEn ? distCompareEnImage : distCompareJaImage;
 
 const pageTitle = isEn ? 'Technology' : '技術紹介';
 const pageDescription = isEn
-  ? 'Overview, background, and experimental performance evaluation of our "Two-Liquid In-Situ Gelling Fire Extinguishing Agent & System," which sprays two solutions onto the fire source to form a protective gel.'
+  ? `How our ${technologyName} works, why we developed it, and how it performed in experiments. Two solutions sprayed at a fire mix there to form a gel.`
   : '混ぜ合わせるとゲルを形成する2種類の溶液を火元へ放水する「二液混合型火元ゲル化消火剤・消火システム」の仕組み、背景、実験による性能評価を紹介します。';
 
 const heroAlt = isEn
-  ? 'Diagram showing a fire truck spraying two liquids that combine to cover the fire source with gel'
+  ? 'Diagram of a fire truck spraying two liquids that combine to cover the fire with gel'
   : '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図';
 const wildfireTrendAlt = isEn
-  ? 'Global trend in tree cover loss from wildfires (2015–2024). Tree cover loss has increased from roughly 5 million hectares in 2015 to nearly 12–14 million hectares in 2023 and 2024. Source: Global Forest Watch (2025) / Our World in Data (CC BY 4.0).'
+  ? 'Line chart of global tree cover loss from wildfires, 2015–2024. Annual loss has trended upward, from just over 5 million hectares in 2015 to about 12 million in 2023 and nearly 14 million in 2024. Source: Global Forest Watch (2025) / Our World in Data (CC BY 4.0).'
   : '世界全体の森林火災による樹木被覆の喪失面積の推移（2015年〜2024年）。2015年の約500万ヘクタール台から増加傾向にあり、2023年・2024年には約1,200万〜1,400万ヘクタール近くに達している。出典：Global Forest Watch (2025) / Our World in Data（CC BY 4.0）。';
 const gelPhotoAlt = isEn
-  ? 'Actual gel formed by the reaction between an alginic acid solution and a calcium chloride solution'
+  ? 'Gel formed when a solution containing alginic acid reacts with a solution containing calcium chloride'
   : 'アルギン酸を含む溶液と塩化カルシウムを含む溶液の反応によって形成された実際のゲルの様子';
-const compareTableAlt = isEn
-  ? 'Comparison table evaluating water, conventional gel extinguishing agents, and our proposed technology across 13 criteria: cooling effect, smothering effect, adhesion/retention, fire-spread and reignition suppression, directionality, ease of spraying, penetration, continuity, equipment compatibility, ease of use, cost, environmental impact, and post-extinguishment cleanup (labels in Japanese).'
-  : '水、ゲル状消火剤、本発案の3者を、冷却効果・窒息効果・付着滞留性・延焼再燃抑制・指向性・散布しやすさ・浸透性・継続性・設備適応性・使用難易度・コスト・環境負荷・消火後の処理の13項目で比較した表';
+const compareTableAlt =
+  '水、ゲル状消火剤、本発案の3者を、冷却効果・窒息効果・付着滞留性・延焼再燃抑制・指向性・散布しやすさ・浸透性・継続性・設備適応性・使用難易度・コスト・環境負荷・消火後の処理の13項目で比較した表';
 const timeCompareAlt = isEn
-  ? 'Box plot (Fig. 1) comparing time to fracture (seconds) under burner heating across four wood groups: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Our technology (ALG) shows more than twice the fracture time of water (WAT) and about 1.7 times that of methylcellulose (MS).'
+  ? 'Box plot (Fig. 1) comparing time to fracture (seconds) under burner heating for four groups of wood specimens: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Specimens treated with our technology lasted more than twice as long as those treated with water and about 1.7 times as long as those treated with methylcellulose.'
   : '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、バーナー加熱から破断するまでの時間（秒）を比較した箱ひげ図（Fig. 1）。本技術（ALG）は水（WAT）の2倍以上、メチルセルロース（MS）の約1.7倍の破断時間を示している。';
 const distCompareAlt = isEn
-  ? 'Box plot (Fig. 2) comparing fire spread distance (mm) over a fixed duration across four wood groups: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Our technology (ALG) shows the shortest fire spread distance.'
+  ? 'Box plot (Fig. 2) comparing how far fire spread (mm) in a fixed time for four groups of wood specimens: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Fire spread the shortest distance with our technology.'
   : '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、一定時間内の延焼距離（mm）を比較した箱ひげ図（Fig. 2）。本技術（ALG）が最も短い延焼距離を示している。';
-const extinguishingCompareAlt = isEn
-  ? 'Table (Fig. 3) comparing the number of complete extinguishments out of 3 trials for water and our technology (alginic acid) at each spray volume. Water achieved 2/3 at 300 mL and 0/3 at 250 mL or less. Our technology achieved 3/3 from 300 mL down to 125 mL, and 2/3 at 100 mL (labels in Japanese).'
-  : '水と本技術（アルギン酸）について、各散布量で3回中完全に消火できた回数を比較した表（Fig. 3）。水は300 mLで2回、250 mL以下で0回。アルギン酸は300〜125 mLで3回、100 mLで2回。';
+const extinguishingCompareAlt =
+  '水と本技術（アルギン酸）について、各散布量で3回中完全に消火できた回数を比較した表（Fig. 3）。水は300 mLで2回、250 mL以下で0回。アルギン酸は300〜125 mLで3回、100 mLで2回。';
 
 const toc = isEn
   ? [
@@ -60,6 +63,31 @@ const toc = isEn
       { href: '#technology', label: '本技術' },
       { href: '#performance', label: '性能比較' },
     ];
+
+// 英語版の比較表。元の画像の ◎○△× は英語圏では通じないため、語で示す
+const comparisonRows = [
+  ['Cooling', 'Excellent', 'Good', 'Good'],
+  ['Smothering', 'Poor', 'Excellent', 'Excellent'],
+  ['Adhesion and retention', 'Poor', 'Excellent', 'Excellent'],
+  ['Preventing spread and reignition', 'Poor', 'Excellent', 'Excellent'],
+  ['Directional control', 'Excellent', 'Poor', 'Excellent'],
+  ['Ease of spraying', 'Excellent', 'Poor', 'Excellent'],
+  ['Penetration', 'Excellent', 'Poor', 'Excellent'],
+  ['Continuous use', 'Excellent', 'Poor', 'Good'],
+  ['Works with existing equipment', 'Excellent', 'Poor', 'Good'],
+  ['Ease of use', 'Excellent', 'Poor', 'Good'],
+  ['Cost', 'Excellent', 'Poor', 'Fair'],
+  ['Low environmental impact', 'Excellent', 'Fair', 'Good'],
+  ['Ease of cleanup', 'Excellent', 'Fair', 'Fair'],
+] as const;
+const extinguishingRows = [
+  [300, 2, 3],
+  [250, 0, 3],
+  [200, 0, 3],
+  [150, 0, 3],
+  [125, 0, 3],
+  [100, 0, 2],
+] as const;
 
 const dialogDefaultLabel = isEn ? 'Enlarged image' : '拡大画像';
 const dialogCloseLabel = isEn ? 'Close' : '閉じる';
@@ -90,10 +118,9 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
       {
         isEn ? (
           <p>
-            Our "Two-Liquid In-Situ Gelling Fire Extinguishing Agent &amp; System" achieves high extinguishing
-            efficiency and strong reignition prevention by spraying two separate solutions that form a gel upon mixing
-            at the fire source. Designed primarily for wildfires, this technology aims to address field challenges
-            such as water shortages and reignition.
+            Our {technologyName} sprays two separate solutions at a fire, where they mix and form a gel. This makes it
+            highly efficient at putting out fires and at preventing them from reigniting. We designed it mainly for
+            wildfires, with the aim of solving problems crews face in the field, such as scarce water and reignition.
           </p>
         ) : (
           <p>
@@ -111,8 +138,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           data-lightbox-width={heroImage.width}
           data-lightbox-height={heroImage.height}
           data-lightbox-alt={heroAlt}
-          data-lightbox-label={isEn ? 'Operational concept' : '技術の運用イメージ'}
-          aria-label={isEn ? 'Enlarge operational concept diagram' : '技術の運用イメージを拡大'}
+          data-lightbox-label={isEn ? 'How the system is used' : '技術の運用イメージ'}
+          aria-label={isEn ? 'Enlarge diagram of how the system is used' : '技術の運用イメージを拡大'}
         >
           <Image
             src={heroImage}
@@ -123,23 +150,23 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
             fetchpriority="high"
           />
         </a>
-        <figcaption>{isEn ? 'Operational concept' : '技術の運用イメージ'}</figcaption>
+        <figcaption>{isEn ? 'How the system is used' : '技術の運用イメージ'}</figcaption>
       </figure>
     </section>
 
     <section id="background" aria-labelledby="background-heading">
       <h2 id="background-heading">{isEn ? 'Background' : '背景'}</h2>
 
-      <h3>{isEn ? 'Increasing Wildfires' : '増え続ける森林火災'}</h3>
+      <h3>{isEn ? 'Wildfires Are on the Rise' : '増え続ける森林火災'}</h3>
       {
         isEn ? (
           <p>
-            In recent years, damage from wildfires has been on the rise, partly due to global warming. This has become
-            a global issue—not only in Japan, but also in countries such as the United States and Australia.
-            Large-scale wildfires not only emit massive amounts of carbon dioxide, but also cause severe negative
-            impacts such as ecosystem destruction and reduced carbon absorption as forest area shrinks. Therefore, in
-            addition to wildfire prevention, technologies that rapidly extinguish fires and minimize burned area are
-            essential to protect both human lives and the global environment.
+            Wildfire damage has been increasing in recent years, due in part to global warming. The problem is not
+            limited to Japan: it is recognized as a global challenge, with the United States and Australia among the
+            countries affected. Large wildfires release huge amounts of carbon dioxide. They also shrink forests, which
+            destroys ecosystems and reduces the amount of carbon dioxide that forests can absorb. To protect
+            people&rsquo;s lives and the global environment, we need not only to prevent wildfires but also to put them
+            out quickly and keep the burned area as small as possible.
           </p>
         ) : (
           <p>
@@ -204,20 +231,19 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         </figcaption>
       </figure>
 
-      <h3>{isEn ? 'Challenges in Wildfire Firefighting' : '森林火災の消火'}</h3>
+      <h3>{isEn ? 'Why Wildfires Are Hard to Extinguish' : '森林火災の消火'}</h3>
       {
         isEn ? (
           <>
-            <p>Extinguishing wildfires presents distinct difficulties compared with ordinary building fires.</p>
+            <p>Fighting wildfires poses challenges that ordinary structure fires do not.</p>
             <p>
-              One major challenge is water scarcity. Firefighting requires huge volumes of water, so in forests with
-              limited water sources, crews must continuously resupply water from distant hydrants, rivers, or other
-              sources.
+              One is a lack of water. Putting out a fire takes a great deal of it, so in forests with few water sources,
+              crews have to keep bringing in water from distant hydrants, rivers, and other sources.
             </p>
             <p>
-              Another major issue is the high risk of reignition. Even after visible flames are put out, residual heat
-              remains inside the wood and can cause the fire to flare up again. Because ordinary water evaporates
-              quickly, it is difficult to maintain long-term cooling and smothering effects.
+              Another major problem is reignition. Even after the visible flames are out, heat remains inside the trees
+              and can cause the fire to flare up again. Because plain water evaporates quickly, it is difficult to keep
+              cooling and smothering the fire for long.
             </p>
           </>
         ) : (
@@ -233,19 +259,19 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         )
       }
 
-      <h3>{isEn ? 'Conventional Gel Extinguishing Agents and Their Limitations' : '既存のゲル状消火剤とその課題'}</h3>
+      <h3>{isEn ? 'Existing Gel Agents and Their Limitations' : '既存のゲル状消火剤とその課題'}</h3>
       {
         isEn ? (
           <>
             <p>
-              To address these challenges, "gel-based fire extinguishing agents" have been researched. By spraying gel
-              instead of water, they suppress evaporation and coat wood surfaces effectively to achieve higher
-              extinguishing efficiency.
+              Gel extinguishing agents have been studied as a way to address these problems. Spraying a gel instead of
+              water slows evaporation and coats wood surfaces efficiently, with the aim of putting out fires more
+              effectively.
             </p>
             <p>
-              However, because pre-formed gels have high viscosity, they are difficult to store, transport, and spray
-              continuously, and they are poorly compatible with existing firefighting equipment. Furthermore, because
-              handling them requires specialized training, they have not yet achieved widespread practical adoption.
+              However, these gels are highly viscous, which makes them hard to store, transport, and spray continuously,
+              and they do not work well with existing firefighting equipment. They also require special training to
+              handle. For these and other reasons, they have not come into widespread use.
             </p>
           </>
         ) : (
@@ -263,14 +289,14 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
 
     <section id="technology" aria-labelledby="technology-heading">
       <h2 id="technology-heading">
-        {isEn ? 'Our Technology: In-Situ "Gelling" Extinguishing Agent' : '本技術：ゲル「化」消火剤'}
+        {isEn ? 'Our Technology: An Agent That Gels at the Fire' : '本技術：ゲル「化」消火剤'}
       </h2>
       {
         isEn ? (
           <p>
-            To overcome these limitations, we developed an extinguishing agent that handles like water until it reaches
-            the fire, and then functions as a gel directly at the fire source. This combines the ease of handling water
-            with the high extinguishing performance of a gel.
+            We therefore developed an extinguishing agent that handles like water until it reaches the fire and then
+            works as a gel once it gets there. The result is a system that combines the easy handling of water with the
+            high extinguishing performance of a gel.
           </p>
         ) : (
           <p>
@@ -279,56 +305,77 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         )
       }
 
-      <figure class="tech-figure tech-figure-chart">
-        <a
-          class="figure-link"
-          href={compareTableImage.src}
-          data-lightbox-trigger
-          data-lightbox-src={compareTableImage.src}
-          data-lightbox-width={compareTableImage.width}
-          data-lightbox-height={compareTableImage.height}
-          data-lightbox-alt={compareTableAlt}
-          data-lightbox-label={
-            isEn ? 'Comparison of our technology, gel agents, and water' : '本技術とゲル状消火剤、水の比較'
-          }
-          aria-label={
-            isEn ? 'Enlarge comparison table of our technology, gel agents, and water' : '本技術とゲル状消火剤、水の比較表を拡大'
-          }
-        >
-          <Image
-            src={compareTableImage}
-            alt={compareTableAlt}
-            widths={[360, 640, 960, 1156]}
-            sizes="(min-width: 600px) 544px, calc(100vw - 40px)"
-          />
-        </a>
-        <figcaption>
-          {
-            isEn
-              ? 'Comparison of our technology, conventional gel agents, and water (table labels in Japanese)'
-              : '本技術とゲル状消火剤、水の比較'
-          }
-        </figcaption>
-      </figure>
+      {
+        isEn ? (
+          <figure class="tech-figure tech-figure-chart">
+            <div class="table-scroll" role="region" aria-labelledby="comparison-caption" tabindex="0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Criterion</th>
+                    <th scope="col">Water</th>
+                    <th scope="col">Gel agents</th>
+                    <th scope="col">Our agent</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparisonRows.map(([criterion, ...ratings]) => (
+                    <tr>
+                      <th scope="row">{criterion}</th>
+                      {ratings.map((rating) => (
+                        <td data-rating={rating.toLowerCase()}>{rating}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <figcaption id="comparison-caption">
+              Comparison of water, existing gel agents, and our agent (rated Excellent, Good, Fair, or Poor)
+            </figcaption>
+          </figure>
+        ) : (
+          <figure class="tech-figure tech-figure-chart">
+            <a
+              class="figure-link"
+              href={compareTableImage.src}
+              data-lightbox-trigger
+              data-lightbox-src={compareTableImage.src}
+              data-lightbox-width={compareTableImage.width}
+              data-lightbox-height={compareTableImage.height}
+              data-lightbox-alt={compareTableAlt}
+              data-lightbox-label="本技術とゲル状消火剤、水の比較"
+              aria-label="本技術とゲル状消火剤、水の比較表を拡大"
+            >
+              <Image
+                src={compareTableImage}
+                alt={compareTableAlt}
+                widths={[360, 640, 960, 1156]}
+                sizes="(min-width: 600px) 544px, calc(100vw - 40px)"
+              />
+            </a>
+            <figcaption>本技術とゲル状消火剤、水の比較</figcaption>
+          </figure>
+        )
+      }
 
       <h3>{isEn ? 'Mechanism and Key Features' : '仕組みと特徴'}</h3>
       {
         isEn ? (
           <>
             <p>
-              At the core of our technology is <strong>alginic acid</strong>, a polysaccharide also used as a food
-              thickener and in artificial salmon roe. It reacts with calcium ions to form a robust gel.
+              The key to our technology is <strong>alginic acid</strong>, a polysaccharide used in food thickeners and
+              imitation salmon roe, among other things. It reacts with calcium ions to form a strong gel.
             </p>
             <p>
-              In our system, an alginic acid solution and a calcium chloride solution are sprayed separately and mixed
-              at the fire source. This delivers gel-level extinguishing performance with water-like handling, without
-              requiring major modifications to existing equipment. Because the timing of mixing can be controlled, the
-              system also enables flexible operation—such as letting water penetrate deeply into wood before triggering
-              gelation.
+              We spray a solution containing alginic acid and a solution containing calcium chloride separately, so that
+              they mix at the fire. This delivers extinguishing performance on par with a gel while handling much like
+              water, without major changes to existing equipment. The timing of the mixing can also be adjusted, which
+              allows for flexible use: for example, letting water soak thoroughly into the trees before the gel forms.
             </p>
             <p>
-              In addition, alginic acid is a biodegradable material produced from waste seaweed, helping reduce the
-              environmental impact associated with manufacturing and application.
+              Alginic acid is also biodegradable and is produced from discarded seaweed, which helps reduce the
+              environmental impact of both making and using the agent.
             </p>
           </>
         ) : (
@@ -355,8 +402,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           data-lightbox-width={gelPhotoImage.width}
           data-lightbox-height={gelPhotoImage.height}
           data-lightbox-alt={gelPhotoAlt}
-          data-lightbox-label={isEn ? 'Formed gel sample' : '実際のゲルの様子'}
-          aria-label={isEn ? 'Enlarge photo of the formed gel' : '実際のゲルの様子を拡大'}
+          data-lightbox-label={isEn ? 'The gel formed by our agent' : '実際のゲルの様子'}
+          aria-label={isEn ? 'Enlarge photo of the gel' : '実際のゲルの様子を拡大'}
         >
           <Image
             src={gelPhotoImage}
@@ -365,7 +412,7 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
             sizes="(min-width: 440px) 361px, calc(100vw - 40px)"
           />
         </a>
-        <figcaption>{isEn ? 'Formed gel sample' : '実際のゲルの様子'}</figcaption>
+        <figcaption>{isEn ? 'The gel formed by our agent' : '実際のゲルの様子'}</figcaption>
       </figure>
     </section>
 
@@ -374,10 +421,9 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
       {
         isEn ? (
           <p>
-            Below are small-scale comparative experiments conducted to verify the performance of our technology. Four
-            wood specimens were tested: untreated wood (DRY), wood soaked in water (WAT), wood coated with
-            methylcellulose as a representative conventional gel agent (MS), and wood coated with our in-situ gelling
-            extinguishing agent (ALG).
+            We ran small-scale comparative experiments to test how well our technology performs. We used four types of
+            wood specimen: untreated (DRY), soaked in water (WAT), coated with methylcellulose as a representative gel
+            extinguishing agent (MS), and coated with our gelling agent (ALG).
           </p>
         ) : (
           <p>
@@ -386,14 +432,14 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         )
       }
 
-      <h3>{isEn ? 'Combustion Protection Test' : '燃焼防止効果の測定'}</h3>
+      <h3>{isEn ? 'Protection Against Burning' : '燃焼防止効果の測定'}</h3>
       {
         isEn ? (
           <p>
-            To evaluate how effectively each agent protects wood when exposed to flame, a burner flame was applied to
-            the center of each wooden specimen and the time until fracture was measured. The results are shown in Fig.
-            1. With our technology, the time to fracture was more than twice as long as with water and approximately
-            1.7 times longer than with the conventional gel agent.
+            To see how well each agent protects wood exposed to flames, we applied a burner flame to the center of each
+            specimen and measured the time until it broke. Fig. 1 shows the results. Specimens treated with our
+            technology lasted more than twice as long as those treated with water, and about 1.7 times as long as those
+            treated with the gel agent.
           </p>
         ) : (
           <p>
@@ -411,8 +457,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           data-lightbox-width={timeCompareImage.width}
           data-lightbox-height={timeCompareImage.height}
           data-lightbox-alt={timeCompareAlt}
-          data-lightbox-label={isEn ? 'Fig. 1 Time to fracture by group' : 'Fig. 1 群別の破断時間'}
-          aria-label={isEn ? 'Enlarge Fig. 1 time to fracture chart' : 'Fig. 1 群別の破断時間のグラフを拡大'}
+          data-lightbox-label={isEn ? 'Fig. 1. Time to fracture by group' : 'Fig. 1 群別の破断時間'}
+          aria-label={isEn ? 'Enlarge Fig. 1, time to fracture by group' : 'Fig. 1 群別の破断時間のグラフを拡大'}
         >
           <Image
             src={timeCompareImage}
@@ -424,19 +470,19 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         <figcaption>
           {
             isEn
-              ? 'DRY: Untreated / WAT: Water / MS: Methylcellulose / ALG: Our Technology'
+              ? 'Fig. 1. Time to fracture by group. DRY: untreated; WAT: water; MS: methylcellulose; ALG: our technology.'
               : 'DRY：無塗布 ／ WAT：水 ／ MS：メチルセルロース ／ ALG：本技術'
           }
         </figcaption>
       </figure>
 
-      <h3>{isEn ? 'Fire Spread Suppression Test' : '延焼防止効果の測定'}</h3>
+      <h3>{isEn ? 'Protection Against Fire Spread' : '延焼防止効果の測定'}</h3>
       {
         isEn ? (
           <p>
-            To evaluate the ability to prevent fire spread, an exposed end of each wooden specimen was ignited and the
-            charred distance over a fixed period was measured. The results are shown in Fig. 2. Our technology also
-            demonstrated the highest fire spread suppression effect in this test.
+            To see how well each agent prevents fire from spreading, we ignited the exposed end of each specimen and
+            measured the length charred by the flames in a fixed time. Fig. 2 shows the results. Our technology was
+            again the most effective.
           </p>
         ) : (
           <p>
@@ -454,8 +500,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           data-lightbox-width={distCompareImage.width}
           data-lightbox-height={distCompareImage.height}
           data-lightbox-alt={distCompareAlt}
-          data-lightbox-label={isEn ? 'Fig. 2 Fire spread distance by group' : 'Fig. 2 群別の延焼距離'}
-          aria-label={isEn ? 'Enlarge Fig. 2 fire spread distance chart' : 'Fig. 2 群別の延焼距離のグラフを拡大'}
+          data-lightbox-label={isEn ? 'Fig. 2. Fire spread distance by group' : 'Fig. 2 群別の延焼距離'}
+          aria-label={isEn ? 'Enlarge Fig. 2, fire spread distance by group' : 'Fig. 2 群別の延焼距離のグラフを拡大'}
         >
           <Image
             src={distCompareImage}
@@ -467,29 +513,32 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         <figcaption>
           {
             isEn
-              ? 'DRY: Untreated / WAT: Water / MS: Methylcellulose / ALG: Our Technology'
+              ? 'Fig. 2. Fire spread distance by group. DRY: untreated; WAT: water; MS: methylcellulose; ALG: our technology.'
               : 'DRY：無塗布 ／ WAT：水 ／ MS：メチルセルロース ／ ALG：本技術'
           }
         </figcaption>
       </figure>
 
-      <h3>{isEn ? 'Extinguishing Performance Comparison' : '消火性能の比較'}</h3>
+      <h3>{isEn ? 'Extinguishing Performance' : '消火性能の比較'}</h3>
       {
         isEn ? (
           <>
             <p>
-              To evaluate actual fire extinguishing capability, we conducted a performance test referencing{' '}
-              <u>Article 3 of the Ministerial Ordinance Establishing Technical Standards for Fire Extinguishers</u> (
-              <a href="https://laws.e-gov.go.jp/document?lawid=339M50000008027">e-Gov Law Search (Japanese)</a>,
-              accessed December 30, 2026). Wood sticks were stacked in a crib, ignited, and left to burn for 3 minutes
-              to build up strong flames. Equal volumes of water and our extinguishing agent were then applied. After
-              confirming no residual flame remained, wind simulating strong wildfire airflow was blown with a blower for
-              2 minutes; a trial was judged as completely extinguished if no reignition occurred.
+              To evaluate how well our agent puts out an actual fire, we ran a performance test based on Article 3 of
+              Japan&rsquo;s{' '}
+              <a href="https://www.fdma.go.jp/en/items/syoukaki.pdf"
+                >Ordinance for Technical Specifications pertaining to Fire Extinguishers</a
+              >{' '}
+              (provisional English translation;{' '}
+              <a href="https://laws.e-gov.go.jp/document?lawid=339M50000008027">original text in Japanese</a>, accessed
+              December 30, 2026). We stacked wood in a crisscross crib, lit it, and let it burn for 3 minutes so that
+              the fire was well established. We then applied equal volumes of either water or our agent. After
+              confirming that no flames remained, we used a blower for 2 minutes to reproduce the strong winds of a
+              wildfire. If the wood did not reignite, we counted the fire as completely extinguished.
             </p>
             <p>
-              The results are shown in Fig. 3. The values in the second and third columns indicate the number of
-              complete extinguishments out of 3 trials. Our technology achieved extinguishment with roughly one-third
-              the volume required for water.
+              Fig. 3 shows how many of the three trials at each volume ended in complete extinguishment. Our technology
+              put out the fire with about one-third as much liquid as water.
             </p>
           </>
         ) : (
@@ -506,42 +555,65 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         )
       }
 
-      <figure class="tech-figure tech-figure-chart">
-        <a
-          class="figure-link"
-          href={extinguishingCompareImage.src}
-          data-lightbox-trigger
-          data-lightbox-src={extinguishingCompareImage.src}
-          data-lightbox-width={extinguishingCompareImage.width}
-          data-lightbox-height={extinguishingCompareImage.height}
-          data-lightbox-alt={extinguishingCompareAlt}
-          data-lightbox-label={isEn ? 'Fig. 3 Extinguishing performance comparison' : 'Fig. 3 消火性能の比較'}
-          aria-label={isEn ? 'Enlarge Fig. 3 extinguishing performance table' : 'Fig. 3 消火性能の比較表を拡大'}
-        >
-          <Image
-            src={extinguishingCompareImage}
-            alt={extinguishingCompareAlt}
-            widths={[360, 529]}
-            sizes="(min-width: 600px) 529px, calc(100vw - 40px)"
-          />
-        </a>
-        <figcaption>
-          {
-            isEn
-              ? 'Fig. 3 Complete extinguishments by spray volume (3 trials each; table labels in Japanese)'
-              : 'Fig. 3 散布量ごとの完全消火回数（各3回試行）'
-          }
-        </figcaption>
-      </figure>
+      {
+        isEn ? (
+          <figure class="tech-figure tech-figure-chart">
+            <div class="table-scroll" role="region" aria-labelledby="extinguishing-caption" tabindex="0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Volume applied</th>
+                    <th scope="col">Water</th>
+                    <th scope="col">Our agent</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {extinguishingRows.map(([volume, water, agent]) => (
+                    <tr>
+                      <th scope="row">{volume} mL</th>
+                      <td>{water} of 3</td>
+                      <td>{agent} of 3</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <figcaption id="extinguishing-caption">
+              Fig. 3. Trials ending in complete extinguishment, by volume applied
+            </figcaption>
+          </figure>
+        ) : (
+          <figure class="tech-figure tech-figure-chart">
+            <a
+              class="figure-link"
+              href={extinguishingCompareImage.src}
+              data-lightbox-trigger
+              data-lightbox-src={extinguishingCompareImage.src}
+              data-lightbox-width={extinguishingCompareImage.width}
+              data-lightbox-height={extinguishingCompareImage.height}
+              data-lightbox-alt={extinguishingCompareAlt}
+              data-lightbox-label="Fig. 3 消火性能の比較"
+              aria-label="Fig. 3 消火性能の比較表を拡大"
+            >
+              <Image
+                src={extinguishingCompareImage}
+                alt={extinguishingCompareAlt}
+                widths={[360, 529]}
+                sizes="(min-width: 600px) 529px, calc(100vw - 40px)"
+              />
+            </a>
+            <figcaption>Fig. 3 散布量ごとの完全消火回数（各3回試行）</figcaption>
+          </figure>
+        )
+      }
 
       {
         isEn ? (
           <p>
-            These experiments demonstrate that our technology provides superior combustion protection and fire spread
-            suppression compared with water and conventional gel agents, and achieves extinguishment while suppressing
-            reignition using less volume than water. We believe these characteristics can enable faster and more
-            efficient firefighting in wildfire environments where securing water sources is difficult and reignition is
-            a major concern.
+            These experiments show that our technology protects against burning and fire spread better than water or an
+            existing gel agent, and that it can put out a fire and keep it from reigniting with less liquid than water.
+            We believe these properties will lead to faster, more efficient firefighting in wildfires, where water is
+            hard to secure and reignition is a constant concern.
           </p>
         ) : (
           <p>
@@ -696,6 +768,37 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
     max-inline-size: 34rem;
     margin-inline: auto;
   }
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem 0.625rem;
+    border: 1px solid var(--color-border);
+    text-align: center;
+  }
+  .data-table thead th {
+    background: var(--color-surface);
+  }
+  .data-table th:first-child {
+    text-align: start;
+  }
+  .data-table tbody th {
+    font-weight: 600;
+  }
+  .data-table [data-rating='excellent'] {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+  .data-table [data-rating='poor'] {
+    color: #b3261e;
+  }
   .tech-figure-photo {
     max-inline-size: 24rem;
     margin-inline: auto;
@@ -768,6 +871,15 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
     inline-size: 100%;
     block-size: auto;
     border-radius: inherit;
+  }
+  @media (width < 30rem) {
+    .data-table {
+      font-size: 0.75rem;
+    }
+    .data-table th,
+    .data-table td {
+      padding: 0.4rem 0.375rem;
+    }
   }
   @media (width < 48rem) {
     .toc {

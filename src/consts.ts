@@ -23,8 +23,9 @@ export const SITE_META: Record<
   },
   en: {
     title: 'Alginater',
+    // 正式な英語名は未決定（仮訳）。決定後はここだけを変更すれば全ページに反映される。
     technologyName: 'Two-Liquid In-Situ Gelling Fire Extinguishing Agent & System',
     description:
-      'Providing an effective wildfire extinguishing method that covers the fire source with a gel formed by mixing two liquids.',
+      'We offer an effective way to extinguish wildfires: two liquids that mix to form a gel and cover the fire at its source.',
   },
 };

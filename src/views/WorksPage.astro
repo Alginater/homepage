@@ -10,8 +10,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const works = await getSiteWorks(locale);
-const pageTitle = locale === 'en' ? 'Works' : '実績';
-const emptyText = locale === 'en' ? 'Works are currently in preparation.' : '実績は準備中です。';
+const pageTitle = locale === 'en' ? 'Achievements' : '実績';
+const emptyText = locale === 'en' ? 'Coming soon.' : '実績は準備中です。';
 ---
 
 <BaseLayout title={pageTitle} locale={locale}>

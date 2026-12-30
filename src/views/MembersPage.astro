@@ -10,9 +10,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const isEn = locale === 'en';
-const pageTitle = isEn ? 'Members' : 'メンバー';
+const pageTitle = isEn ? 'Team' : 'メンバー';
 const pageDescription = isEn
-  ? 'Meet the development team behind Alginater.'
+  ? 'Meet the team behind Alginater.'
   : 'アルギネーターの開発メンバーを紹介します。';
 ---
 
@@ -25,8 +25,8 @@ const pageDescription = isEn
     <ul class="member-list">
       {
         members.map((member) => {
-          const primaryName = isEn ? (member.romanizedName ?? member.name) : member.name;
-          const secondaryName = isEn ? (member.romanizedName ? member.name : undefined) : member.romanizedName;
+          const primaryName = isEn ? (member.nameEn ?? member.name) : member.name;
+          const secondaryName = isEn ? (member.nameEn ? member.name : undefined) : member.romanizedName;
           const secondaryLang = isEn ? 'ja' : 'en';
           const role = isEn ? (member.roleEn ?? member.role) : member.role;
           const affiliation = isEn ? (member.affiliationEn ?? member.affiliation) : member.affiliation;

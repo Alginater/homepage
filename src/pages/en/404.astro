@@ -1,0 +1,27 @@
+---
+// /en/ 配下の存在しない URL で表示される。ビルド後に dist/en/404.html へ移動する（astro.config.mjs）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" locale="en" is404={true} alternateHref="/">
+  <div class="notfound">
+    <p class="code">404</p>
+    <h1>Page not found</h1>
+    <p class="muted">The page you are looking for may have been moved or deleted.</p>
+    <p><a href="/en/">Back to home</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: 3rem;
+    text-align: center;
+  }
+  .code {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-muted);
+  }
+</style>

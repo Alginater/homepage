@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import WorkSources from '../components/WorkSources.astro';
-import { getWorkFallback } from '../data/works';
-import { getLocalizedPath, type Locale } from '../i18n';
+import { getWorkFallback, getWorkSlug, hasWorkInLocale } from '../data/works';
+import { getLocalizedPath, UI_TEXT, type Locale } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 interface Props {
@@ -17,10 +17,15 @@ const fallback = getWorkFallback(locale);
 const { title, date, summary, tags, sources, thumbnail = fallback } = work.data;
 const { Content } = await render(work);
 const worksHref = getLocalizedPath('/works/', locale);
-const backLabel = locale === 'en' ? '← All Works' : '← 実績一覧';
+const backLabel = locale === 'en' ? '← All Achievements' : '← 実績一覧';
+// 対訳がまだない実績では、切り替え先を相手言語の実績一覧にする
+const otherLocale = UI_TEXT[locale].switchLangTarget;
+const alternateHref = (await hasWorkInLocale(getWorkSlug(work), otherLocale))
+  ? undefined
+  : getLocalizedPath('/works/', otherLocale);
 ---
 
-<BaseLayout title={title} description={summary} locale={locale}>
+<BaseLayout title={title} description={summary} locale={locale} alternateHref={alternateHref}>
   <article class="work-detail">
     <p class="back"><a href={worksHref}>{backLabel}</a></p>
     <h1>{title}</h1>

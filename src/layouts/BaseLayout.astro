@@ -9,6 +9,7 @@ interface Props {
   title?: string;
   description?: string;
   locale?: Locale;
+  /** 対訳ページがない場合の言語切り替え先。指定すると hreflang は出力しない */
   alternateHref?: string;
   is404?: boolean;
 }
@@ -18,8 +19,10 @@ const meta = SITE_META[locale];
 const ui = UI_TEXT[locale];
 const { title, description = meta.description, alternateHref, is404 = false } = Astro.props;
 const pageTitle = title ? `${title} | ${meta.title}` : meta.title;
-const jaHref = Astro.site && !is404 ? new URL(getAlternatePath(Astro.url.pathname, 'ja'), Astro.site).href : undefined;
-const enHref = Astro.site && !is404 ? new URL(getAlternatePath(Astro.url.pathname, 'en'), Astro.site).href : undefined;
+// hreflang は絶対 URL が必須のため、astro.config.mjs に site を設定するまで出力されない
+const hasAlternate = Astro.site && !is404 && !alternateHref;
+const jaHref = hasAlternate ? new URL(getAlternatePath(Astro.url.pathname, 'ja'), Astro.site).href : undefined;
+const enHref = hasAlternate ? new URL(getAlternatePath(Astro.url.pathname, 'en'), Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -88,6 +91,10 @@ const enHref = Astro.site && !is404 ? new URL(getAlternatePath(Astro.url.pathnam
     line-height: 1.8;
     color: var(--color-text);
     background: var(--color-bg);
+  }
+  /* 和文向けの広い行間は欧文では間延びするため詰める */
+  body:lang(en) {
+    line-height: 1.65;
   }
   main {
     flex: 1;

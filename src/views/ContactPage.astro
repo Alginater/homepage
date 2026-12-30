@@ -11,7 +11,7 @@ const isEn = locale === 'en';
 
 const pageTitle = isEn ? 'Contact' : '問い合わせ';
 const pageDescription = isEn
-  ? 'Contact information for questions and inquiries regarding Alginater technology.'
+  ? 'How to get in touch with Alginater about our technology.'
   : 'アルギネーターの技術に関するご質問やご相談の連絡先をご案内します。';
 
 const contactEmail = 'alginater.lab@gmail.com';
@@ -19,15 +19,17 @@ const mailtoHref = `mailto:${contactEmail}`;
 
 const copy = isEn
   ? {
-      lead: 'For questions or inquiries regarding our technology, please contact us at the email address below.',
+      lead: 'If you have a question about our technology or would like to discuss it with us, please email us at the address below.',
+      emailLabel: 'Email',
       sectionAria: 'Email contact',
       copyLabel: 'Copy',
       copiedLabel: 'Copied',
       copiedStatus: `Copied ${contactEmail}`,
-      copyError: 'Failed to copy. Please select the email address manually.',
+      copyError: 'Could not copy. Please select the email address and copy it manually.',
     }
   : {
       lead: '技術に関するご質問やご相談は、以下のメールアドレスまでご連絡ください。',
+      emailLabel: 'E-mail',
       sectionAria: 'メールによる連絡先',
       copyLabel: 'コピー',
       copiedLabel: 'コピーしました',
@@ -44,7 +46,7 @@ const copy = isEn
     </header>
 
     <section class="email-card" aria-label={copy.sectionAria}>
-      <p class="email-label">E-mail</p>
+      <p class="email-label">{copy.emailLabel}</p>
       <div class="email-row">
         <a class="email-link" href={mailtoHref}>{contactEmail}</a>
 

@@ -12,6 +12,12 @@ export function getWorkSlug(work: CollectionEntry<'works'>): string {
   return work.id.replace(/^en\//, '');
 }
 
+/** 指定した言語に同じ実績のページがあるか（言語切り替えリンクの 404 を防ぐ） */
+export async function hasWorkInLocale(slug: string, locale: Locale): Promise<boolean> {
+  const works = await getSiteWorks(locale);
+  return works.some((work) => getWorkSlug(work) === slug);
+}
+
 export async function getSiteWorks(locale: Locale = 'ja') {
   const works = await getCollection('works', (entry) =>
     locale === 'en' ? entry.id.startsWith('en/') : !entry.id.startsWith('en/'),
