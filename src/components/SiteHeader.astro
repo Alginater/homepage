@@ -1,29 +1,42 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/home/logo.jpg';
-import { SITE_TITLE } from '../consts';
+import { SITE_META } from '../consts';
+import { getAlternatePath, getLocalizedPath, resolveLocale, UI_TEXT, type Locale } from '../i18n';
 
+interface Props {
+  locale?: Locale;
+  alternateHref?: string;
+}
+
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const ui = UI_TEXT[locale];
+const siteTitle = SITE_META[locale].title;
+const homeHref = getLocalizedPath('/', locale);
+const workDetailPrefix = locale === 'en' ? '/en/work/' : '/work/';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const langHref = Astro.props.alternateHref ?? getAlternatePath(Astro.url.pathname, ui.switchLangTarget);
+
 const links = [
-  { href: '/', label: 'ホーム' },
-  { href: '/tech/', label: '技術' },
-  { href: '/works/', label: '実績' },
-  { href: '/members/', label: 'メンバー' },
-  { href: '/contact/', label: '問い合わせ' },
-].map(({ href, label }) => ({
+  { href: getLocalizedPath('/', locale), label: ui.nav.home, isWorks: false },
+  { href: getLocalizedPath('/tech/', locale), label: ui.nav.tech, isWorks: false },
+  { href: getLocalizedPath('/works/', locale), label: ui.nav.works, isWorks: true },
+  { href: getLocalizedPath('/members/', locale), label: ui.nav.members, isWorks: false },
+  { href: getLocalizedPath('/contact/', locale), label: ui.nav.contact, isWorks: false },
+].map(({ href, label, isWorks }) => ({
   href,
   label,
   current: currentPath === (href.replace(/\/$/, '') || '/'),
-  section: href === '/works/' && currentPath.startsWith('/work/'),
+  section: isWorks && currentPath.startsWith(workDetailPrefix),
 }));
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/">
+    <a class="wordmark" href={homeHref}>
       <Image
         src={logo}
-        alt={SITE_TITLE}
+        alt={siteTitle}
         width={88}
         height={88}
         densities={[1, 2, 3]}
@@ -32,8 +45,16 @@ const links = [
     </a>
 
     <div class="header-controls">
-      <button class="language" type="button" aria-label="EN（英語版は準備中）" disabled>EN</button>
-      <nav class="desktop-nav" aria-label="メインメニュー">
+      <a
+        class="language"
+        href={langHref}
+        hreflang={ui.switchLangTarget}
+        lang={ui.switchLangTarget}
+        aria-label={ui.switchLangLabel}
+      >
+        {ui.switchLangShort}
+      </a>
+      <nav class="desktop-nav" aria-label={ui.mainMenuLabel}>
         <ul>
           {links.map(({ href, label, current, section }) => (
             <li>
@@ -45,10 +66,10 @@ const links = [
         </ul>
       </nav>
       <details class="mobile-menu">
-        <summary aria-label="メニュー">
+        <summary aria-label={ui.menuButtonLabel}>
           <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         </summary>
-        <nav aria-label="メインメニュー">
+        <nav aria-label={ui.mainMenuLabel}>
           <ul>
             {links.map(({ href, label, current, section }) => (
               <li>
@@ -72,6 +93,14 @@ const links = [
       if (!mobileMenu.open) return;
       if (event.target instanceof Node && mobileMenu.contains(event.target)) return;
 
+      mobileMenu.open = false;
+    });
+
+    // Tab で本文へ移るときや履歴から戻ったときに、メニューが本文を覆わないようにする。
+    document.addEventListener('focusin', (event) => {
+      if (event.target instanceof Node && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+    });
+    window.addEventListener('pagehide', () => {
       mobileMenu.open = false;
     });
 
@@ -170,12 +199,11 @@ const links = [
     font: inherit;
     font-size: 0.875rem;
     font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
     opacity: 1;
   }
-  .language:not(:disabled) {
-    cursor: pointer;
-  }
-  .language:not(:disabled):hover {
+  .language:hover {
     color: var(--color-accent);
   }
   summary {

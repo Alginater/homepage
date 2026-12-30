@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getSiteWorks, getWorkSlug } from '../../../data/works';
+import WorkDetailPage from '../../../views/WorkDetailPage.astro';
+
+export async function getStaticPaths() {
+  const works = await getSiteWorks('en');
+  return works.map((work) => ({
+    params: { id: getWorkSlug(work) },
+    props: { work },
+  }));
+}
+
+interface Props {
+  work: CollectionEntry<'works'>;
+}
+
+const { work } = Astro.props;
+---
+
+<WorkDetailPage work={work} locale="en" />

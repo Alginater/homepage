@@ -2,31 +2,36 @@
 // 実績1件分のカード（トップページと実績一覧で使う）
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { workFallback } from '../data/works';
+import { getWorkFallback, getWorkSlug } from '../data/works';
+import { getLocalizedPath, resolveLocale, type Locale } from '../i18n';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
   work: CollectionEntry<'works'>;
   heading?: 'h2' | 'h3';
+  locale?: Locale;
 }
 
 const { work, heading: Heading = 'h3' } = Astro.props;
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
 const { title, date, tags, thumbnail } = work.data;
-const detailPath = `/work/${work.id.split('/').map(encodeURIComponent).join('/')}/`;
+const slug = getWorkSlug(work);
+const detailPath = getLocalizedPath(`/work/${slug.split('/').map(encodeURIComponent).join('/')}/`, locale);
 const [openingParagraph = ''] = (work.body ?? '').trim().split(/\r?\n\s*\r?\n/, 1);
-const excerpt = openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const excerpt = locale === 'en' ? work.data.summary : openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const fallback = getWorkFallback(locale);
 ---
 
 <article class="card">
   <Image
-    src={thumbnail?.image ?? workFallback.image}
+    src={thumbnail?.image ?? fallback.image}
     alt=""
     widths={[160, 240, 300, 480, 720, 960]}
     sizes="(min-width: 60rem) 292px, (min-width: 48rem) 31vw, calc(50vw - 1.75rem)"
   />
   <div class="card-copy">
     <Heading><a href={detailPath}>{title}</a></Heading>
-    <p class="date"><FormattedDate date={date} /></p>
+    <p class="date"><FormattedDate date={date} locale={locale} /></p>
     <p class="excerpt">{excerpt}</p>
     {
       tags.length > 0 && (
@@ -119,6 +124,24 @@ const excerpt = openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
     -webkit-box-orient: vertical;
     overflow: hidden;
     overflow-wrap: anywhere;
+  }
+  :global(:lang(en)) h2,
+  :global(:lang(en)) h3,
+  :global(:lang(en)) .excerpt {
+    overflow-wrap: break-word;
+  }
+  @media (width < 25rem) {
+    .card-copy:lang(en) {
+      padding-inline: 0.5rem;
+    }
+  }
+  /* 英語の見出しは文字数が多く、2列表示では2行に収まりにくい */
+  @media (width < 48rem) {
+    :global(:lang(en)) h2,
+    :global(:lang(en)) h3 {
+      min-block-size: 3lh;
+      -webkit-line-clamp: 3;
+    }
   }
   .tags {
     display: flex;

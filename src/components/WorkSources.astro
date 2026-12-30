@@ -1,14 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { resolveLocale, UI_TEXT, type Locale } from '../i18n';
 
 interface Props {
   sources: CollectionEntry<'works'>['data']['sources'];
+  locale?: Locale;
 }
 
 const { sources } = Astro.props;
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
 ---
 
-<ul class="sources" aria-label="関連リンク">
+<ul class="sources" aria-label={UI_TEXT[locale].relatedLinksLabel}>
   {sources.map(({ url, label }) => <li><a href={url}>{label}</a></li>)}
 </ul>
 

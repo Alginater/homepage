@@ -3,12 +3,17 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="ページが見つかりません">
+<BaseLayout title="ページが見つかりません" is404={true} alternateHref="/en/">
   <div class="notfound">
     <p class="code">404</p>
     <h1>ページが見つかりません</h1>
     <p class="muted">お探しのページは移動または削除された可能性があります。</p>
-    <p><a href="/">ホームへ戻る</a></p>
+    <p class="muted" lang="en">Page not found. The page you are looking for may have been moved or deleted.</p>
+    <p class="links">
+      <a href="/">ホームへ戻る</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/" lang="en">Back to home (English)</a>
+    </p>
   </div>
 </BaseLayout>
 
@@ -23,5 +28,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     font-weight: 700;
     line-height: 1;
     color: var(--color-muted);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
   }
 </style>
