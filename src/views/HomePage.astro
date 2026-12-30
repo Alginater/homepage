@@ -595,8 +595,7 @@ const worksHref = getLocalizedPath('/works/', locale);
     }
     .carousel-arrow {
       position: absolute;
-      /* 矢印がカードの見出しに重ならないように写真内に収める */
-      inset-block-start: clamp(2.5rem, 9vw, 5rem);
+      inset-block-start: calc(50% - 0.5rem);
       z-index: 1;
       display: grid;
       place-items: center;
