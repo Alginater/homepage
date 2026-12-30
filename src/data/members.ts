@@ -7,14 +7,21 @@ export interface Member {
   romanizedName?: string;
   /** チーム内での役職・担当 */
   role?: string;
+  /** チーム内での役職・担当（英語） */
+  roleEn?: string;
   /** 所属 */
   affiliation?: string;
+  /** 所属（英語） */
+  affiliationEn?: string;
   /** 短い紹介文 */
   bio?: string;
+  /** 短い紹介文（英語） */
+  bioEn?: string;
   /** 宣材写真（未設定時は画像枠を表示しない） */
   photo?: {
     image: ImageMetadata;
     alt: string;
+    altEn?: string;
   };
 }
 
@@ -23,16 +30,23 @@ export const members: Member[] = [
     name: '大塚修平',
     romanizedName: 'OTSUKA Shuhei',
     role: 'アルギネーター代表',
+    roleEn: 'Representative, Alginater',
     affiliation: '東京農工大学 工学部 化学物理工学科',
+    affiliationEn:
+      'Department of Applied Physics and Chemical Engineering, Faculty of Engineering, Tokyo University of Agriculture and Technology',
   },
   {
     name: '柳下未禮',
     romanizedName: 'YAGISHITA Mirai',
     affiliation: '東京農工大学 工学部 生命工学科',
+    affiliationEn:
+      'Department of Biotechnology and Life Science, Faculty of Engineering, Tokyo University of Agriculture and Technology',
   },
   {
     name: '小川翔也',
     romanizedName: 'OGAWA Shoya',
     affiliation: '東京農工大学 工学部 化学物理工学科',
+    affiliationEn:
+      'Department of Applied Physics and Chemical Engineering, Faculty of Engineering, Tokyo University of Agriculture and Technology',
   },
 ];

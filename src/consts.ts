@@ -1,3 +1,5 @@
+import type { Locale } from './i18n';
+
 export const SITE_TITLE = 'アルギネーター';
 export const TECHNOLOGY_NAME = '二液混合型火元ゲル化消火剤・消火システム';
 
@@ -5,3 +7,24 @@ export const TECHNOLOGY_NAME = '二液混合型火元ゲル化消火剤・消火
 export const SITE_DESCRIPTION =
   '二つの液を混ぜてできるゲルで火元を覆うことによる、森林火災の効果的な消火の方法を提供します。';
 export const SITE_UPDATED_AT = new Date('2026-12-30');
+
+export const SITE_META: Record<
+  Locale,
+  {
+    title: string;
+    technologyName: string;
+    description: string;
+  }
+> = {
+  ja: {
+    title: SITE_TITLE,
+    technologyName: TECHNOLOGY_NAME,
+    description: SITE_DESCRIPTION,
+  },
+  en: {
+    title: 'Alginater',
+    technologyName: 'Two-Liquid In-Situ Gelling Fire Extinguishing Agent & System',
+    description:
+      'Providing an effective wildfire extinguishing method that covers the fire source with a gel formed by mixing two liquids.',
+  },
+};

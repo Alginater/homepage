@@ -1,12 +1,17 @@
 ---
-// 日付を「2026年12月1日」の形で表示する
+// 日付をロケールに合わせて表示する（ja: 2026年12月1日 / en: December 1, 2026）
+import { resolveLocale, type Locale } from '../i18n';
+
 interface Props {
   date: Date;
+  locale?: Locale;
 }
 
 const { date } = Astro.props;
+const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
+const dateLocale = locale === 'en' ? 'en-US' : 'ja-JP';
 ---
 
 <time datetime={date.toISOString().slice(0, 10)}>
-  {date.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' })}
+  {date.toLocaleDateString(dateLocale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' })}
 </time>

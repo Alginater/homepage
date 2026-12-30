@@ -1,0 +1,684 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../assets/home/hero.png';
+import techImage from '../assets/home/tech.jpg';
+import WorkCard from '../components/WorkCard.astro';
+import { SITE_META } from '../consts';
+import { getSiteWorks } from '../data/works';
+import { getLocalizedPath, type Locale } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const meta = SITE_META[locale];
+const works = (await getSiteWorks(locale)).slice(0, 6);
+
+const copy =
+  locale === 'en'
+    ? {
+        heroAlt:
+          'Diagram showing a fire truck spraying two liquids that combine to cover the fire source with gel',
+        heroZoomAria: 'Enlarge technology concept image',
+        heroCaption: 'Technology concept image',
+        closeAria: 'Close',
+        techSectionTitle: 'Technology',
+        techFeatureTitle: 'Extinguishing Agent & Method',
+        techFeatureDesc: 'Learn about our research background and the principles behind our extinguishing method.',
+        worksSectionTitle: 'Recent Works',
+        worksSectionLink: 'All Works',
+        prevWorkAria: 'Show previous work',
+        nextWorkAria: 'Show next work',
+        emptyWorks: 'Works are currently in preparation.',
+      }
+    : {
+        heroAlt: '消防車から二液を放射し、火元をゲルで覆う仕組みの模式図',
+        heroZoomAria: '消火剤の技術イメージを拡大',
+        heroCaption: '消火剤の技術イメージ',
+        closeAria: '閉じる',
+        techSectionTitle: '技術紹介',
+        techFeatureTitle: '消火剤・消火方法',
+        techFeatureDesc: '研究背景と、実際の消火の原理を紹介します。',
+        worksSectionTitle: '最近の実績',
+        worksSectionLink: '実績一覧',
+        prevWorkAria: '前の実績を表示',
+        nextWorkAria: '次の実績を表示',
+        emptyWorks: '実績は準備中です。',
+      };
+
+const techHref = getLocalizedPath('/tech/', locale);
+const worksHref = getLocalizedPath('/works/', locale);
+---
+
+<BaseLayout locale={locale}>
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <h1 id="home-title">{meta.title}</h1>
+      <p class="technology-name">{meta.technologyName}</p>
+    </div>
+    <figure class="hero-figure">
+      <a id="hero-image-link" class="hero-image-link" href={hero.src} aria-label={copy.heroZoomAria}>
+        <Image
+          src={hero}
+          alt={copy.heroAlt}
+          widths={[320, 480, 724]}
+          sizes="(width < 48rem) 100vw, ((hover: none) and (pointer: coarse)) min(42vw, 27.6rem), (min-width: 960px) 460px, 50vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </a>
+      <figcaption>{copy.heroCaption}</figcaption>
+    </figure>
+    <p class="lead">{meta.description}</p>
+  </section>
+
+  <dialog
+    id="hero-image-dialog"
+    class="image-dialog"
+    aria-label={copy.heroCaption}
+    style={{ '--image-ratio': hero.width / hero.height }}
+  >
+    <form method="dialog">
+      <button type="submit" aria-label={copy.closeAria}>×</button>
+    </form>
+    <img src={hero.src} width={hero.width} height={hero.height} alt={copy.heroAlt} loading="lazy" decoding="async" />
+  </dialog>
+
+  <section class="home-section" aria-labelledby="technology-title">
+    <div class="section-heading">
+      <h2 id="technology-title">{copy.techSectionTitle}</h2>
+    </div>
+    <a class="feature" href={techHref}>
+      <Image
+        class="feature-image"
+        src={techImage}
+        alt=""
+        widths={[320, 361]}
+        sizes="(min-width: 960px) 370px, (min-width: 768px) 40vw, calc(100vw - 40px)"
+      />
+      <div class="feature-copy">
+        <h3>{copy.techFeatureTitle}</h3>
+        <p>{copy.techFeatureDesc}</p>
+      </div>
+    </a>
+  </section>
+
+  <section class="home-section" aria-labelledby="works-title">
+    <div class="section-heading">
+      <h2 id="works-title">{copy.worksSectionTitle}</h2>
+      <a class="section-link" href={worksHref}>{copy.worksSectionLink}</a>
+    </div>
+    {works.length > 0 ? (
+      <div class="work-carousel" data-work-carousel>
+        <div class="work-carousel-track" data-carousel-track>
+          {works.map((work) => <WorkCard work={work} locale={locale} />)}
+        </div>
+        <button type="button" class="carousel-arrow carousel-arrow-prev" data-carousel-prev aria-label={copy.prevWorkAria} hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow carousel-arrow-next" data-carousel-next aria-label={copy.nextWorkAria} hidden>
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="carousel-bar" data-carousel-bar aria-hidden="true" hidden>
+          <div class="carousel-thumb" data-carousel-thumb></div>
+        </div>
+      </div>
+    ) : (
+      <p class="empty">{copy.emptyWorks}</p>
+    )}
+  </section>
+</BaseLayout>
+
+<script>
+  const imageLink = document.querySelector<HTMLAnchorElement>('#hero-image-link');
+  const imageDialog = document.querySelector<HTMLDialogElement>('#hero-image-dialog');
+
+  if (imageLink && typeof imageDialog?.showModal === 'function') {
+    imageLink.setAttribute('aria-haspopup', 'dialog');
+    imageLink.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      event.preventDefault();
+      imageDialog.showModal();
+    });
+    imageDialog.addEventListener('click', (event) => {
+      if (event.target === imageDialog) imageDialog.close();
+    });
+    imageDialog.addEventListener('close', () => imageLink.focus({ preventScroll: true }));
+  }
+
+  const carousel = document.querySelector<HTMLElement>('[data-work-carousel]');
+  if (carousel) setupCarousel(carousel);
+
+  function setupCarousel(carousel: HTMLElement) {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const bar = carousel.querySelector<HTMLElement>('[data-carousel-bar]');
+    const thumb = carousel.querySelector<HTMLElement>('[data-carousel-thumb]');
+    if (!track || !prev || !next || !bar || !thumb) return;
+    carousel.dataset.enhanced = '';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const step = () => {
+      const card = track.firstElementChild;
+      if (!card) return track.clientWidth;
+      return card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    };
+    let hidingEdge: 'prev' | 'next' | null = null;
+    let scrollTarget: number | null = null;
+    let scrollTimer = 0;
+    const clearScrollState = () => {
+      hidingEdge = null;
+      scrollTarget = null;
+      if (scrollTimer) {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = 0;
+      }
+    };
+    const scrollByStep = (direction: 1 | -1) => {
+      const max = maxScroll();
+      const base = scrollTarget ?? track.scrollLeft;
+      const target = Math.min(max, Math.max(0, base + direction * step()));
+      clearScrollState();
+      scrollTarget = target;
+      if (direction === -1 && target <= 1) {
+        hidingEdge = 'prev';
+      } else if (direction === 1 && target >= max - 1) {
+        hidingEdge = 'next';
+      }
+      scrollTimer = window.setTimeout(() => {
+        clearScrollState();
+        requestUpdate();
+      }, 800);
+      update();
+      track.scrollTo({ left: target, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = maxScroll();
+      const left = track.scrollLeft;
+      if ((hidingEdge === 'prev' && left <= 1) || (hidingEdge === 'next' && left >= max - 1)) {
+        clearScrollState();
+      }
+      const focused = document.activeElement;
+      prev.hidden = hidingEdge !== 'next' && (left <= 1 || hidingEdge === 'prev');
+      next.hidden = hidingEdge !== 'prev' && (left >= max - 1 || hidingEdge === 'next');
+      if (focused instanceof HTMLButtonElement && focused.hidden) {
+        const other = focused === prev ? next : prev;
+        if (!other.hidden) other.focus({ preventScroll: true });
+      }
+      bar.hidden = max <= 1;
+      if (max > 1) {
+        const barWidth = bar.clientWidth;
+        const thumbWidth = Math.max((barWidth * track.clientWidth) / track.scrollWidth, 32);
+        thumb.style.inlineSize = `${thumbWidth}px`;
+        thumb.style.transform = `translateX(${(left / max) * (barWidth - thumbWidth)}px)`;
+      }
+    };
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    track.addEventListener('scroll', requestUpdate, { passive: true });
+    track.addEventListener(
+      'scrollend',
+      () => {
+        if (hidingEdge || scrollTarget !== null) {
+          clearScrollState();
+          requestUpdate();
+        }
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'wheel',
+      () => {
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
+      },
+      { passive: true },
+    );
+    track.addEventListener(
+      'touchstart',
+      () => {
+        if (hidingEdge || scrollTarget !== null) clearScrollState();
+      },
+      { passive: true },
+    );
+    new ResizeObserver(requestUpdate).observe(track);
+    prev.addEventListener('click', () => scrollByStep(-1));
+    next.addEventListener('click', () => scrollByStep(1));
+
+    let drag: { pointerId: number; startX: number; startScroll: number } | null = null;
+    bar.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || maxScroll() <= 0) return;
+      event.preventDefault();
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
+      const rect = thumb.getBoundingClientRect();
+      if (event.clientX >= rect.left - 8 && event.clientX <= rect.right + 8) {
+        drag = { pointerId: event.pointerId, startX: event.clientX, startScroll: track.scrollLeft };
+        bar.setPointerCapture(event.pointerId);
+        track.style.scrollSnapType = 'none';
+      } else {
+        scrollByStep(event.clientX < rect.left ? -1 : 1);
+      }
+    });
+    bar.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const range = bar.clientWidth - thumb.offsetWidth;
+      if (range <= 0) return;
+      track.scrollLeft = drag.startScroll + (event.clientX - drag.startX) * (maxScroll() / range);
+    });
+    const endDrag = (event: PointerEvent) => {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      drag = null;
+      track.style.scrollSnapType = '';
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    let trackDrag: { pointerId: number; startX: number; startScroll: number; moved: boolean } | null = null;
+    let suppressClick = false;
+    track.addEventListener('dragstart', (event) => event.preventDefault());
+    track.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || maxScroll() <= 0) return;
+      if (hidingEdge || scrollTarget !== null) clearScrollState();
+      trackDrag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startScroll: track.scrollLeft,
+        moved: false,
+      };
+    });
+    track.addEventListener('pointermove', (event) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const dx = event.clientX - trackDrag.startX;
+      if (!trackDrag.moved) {
+        if (Math.abs(dx) < 5) return;
+        trackDrag.moved = true;
+        track.setPointerCapture(event.pointerId);
+        track.style.scrollSnapType = 'none';
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = trackDrag.startScroll - dx;
+    });
+    const endTrackDrag = (event: PointerEvent) => {
+      if (!trackDrag || event.pointerId !== trackDrag.pointerId) return;
+      const wasMoved = trackDrag.moved;
+      trackDrag = null;
+      if (wasMoved) {
+        track.style.scrollSnapType = '';
+        track.classList.remove('is-dragging');
+        suppressClick = true;
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 0);
+      }
+    };
+    track.addEventListener('pointerup', endTrackDrag);
+    track.addEventListener('pointercancel', endTrackDrag);
+    track.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      { capture: true },
+    );
+    update();
+  }
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr);
+    grid-template-areas:
+      '. image'
+      'copy image'
+      'lead image'
+      '. image';
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: clamp(1.75rem, 4.2vw, 3.25rem);
+    padding-block: 1.125rem 2rem;
+  }
+  .hero-copy {
+    grid-area: copy;
+  }
+  .hero-copy h1 {
+    margin: 0;
+    font-size: clamp(2.15rem, 6.2vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.075em;
+  }
+  :global(:lang(en)) .hero-copy h1 {
+    letter-spacing: -0.025em;
+  }
+  .technology-name {
+    margin: 1.25rem 0 0;
+    color: #17457a;
+    font-size: clamp(1rem, 1.9vw, 1.125rem);
+    font-weight: 700;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+  :global(:lang(en)) .technology-name {
+    overflow-wrap: break-word;
+  }
+  .lead {
+    grid-area: lead;
+    max-inline-size: 34ic;
+    margin: 0.875rem 0 0;
+    color: #000000;
+  }
+  .hero-figure {
+    grid-area: image;
+    align-self: start;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  .hero-image-link {
+    display: block;
+    border-radius: var(--radius);
+    cursor: zoom-in;
+  }
+  .hero-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+  figcaption {
+    margin-block-start: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: end;
+  }
+  .image-dialog {
+    inline-size: min(calc(100% - 2rem), 58rem, calc((100dvh - 2rem) * var(--image-ratio)));
+    max-inline-size: none;
+    max-block-size: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #ffffff;
+  }
+  .image-dialog::backdrop {
+    background: rgb(13 25 37 / 78%);
+  }
+  .image-dialog form {
+    position: absolute;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    margin: 0;
+  }
+  .image-dialog button {
+    display: grid;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgb(0 0 0 / 70%);
+    font: inherit;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 0 3px rgb(255 255 255 / 85%);
+    cursor: pointer;
+  }
+  .image-dialog button:focus-visible {
+    outline-color: white;
+    outline-offset: -2px;
+  }
+  .image-dialog img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: inherit;
+  }
+  .home-section {
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  }
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: inherit;
+    background: var(--color-surface);
+    text-decoration: none;
+  }
+  .feature:hover {
+    border-color: var(--color-accent);
+  }
+  .feature-image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 12rem;
+    object-fit: cover;
+  }
+  .feature-copy {
+    align-self: center;
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+  }
+  .feature-copy h3 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.55vw, 1.625rem);
+    font-weight: 750;
+    letter-spacing: -0.035em;
+  }
+  :global(:lang(en)) .feature-copy h3 {
+    letter-spacing: -0.015em;
+  }
+  .feature-copy p {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-block-end: 0.5rem;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.9vw, 1.875rem);
+    font-weight: 750;
+    letter-spacing: -0.045em;
+  }
+  :global(:lang(en)) .section-heading h2 {
+    letter-spacing: -0.02em;
+  }
+  .section-link {
+    padding-block: 0.25rem 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+  .work-carousel {
+    position: relative;
+  }
+  .work-carousel-track {
+    display: flex;
+    gap: 0.75rem;
+    /* mobile: bleed to the screen edges so neighbours peek; padding keeps focus outline (2px+3px) from clipping */
+    margin-block: -0.375rem;
+    margin-inline: calc(-1 * var(--container-padding-inline));
+    padding: 0.375rem var(--container-padding-inline);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+  }
+  .work-carousel[data-enhanced] .work-carousel-track {
+    scrollbar-width: none;
+  }
+  .work-carousel[data-enhanced] .work-carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+  .work-carousel-track > :global(*) {
+    flex: 0 0 44%;
+    scroll-snap-align: center;
+  }
+  .carousel-arrow {
+    display: none;
+  }
+  .carousel-bar {
+    position: relative;
+    display: block;
+    block-size: 0.125rem;
+    margin-block-start: 0.875rem;
+    border-radius: 999px;
+    background: rgb(23 41 56 / 10%);
+    touch-action: none;
+    cursor: pointer;
+  }
+  .carousel-bar::before {
+    position: absolute;
+    inset: -0.75rem 0;
+    content: '';
+  }
+  .carousel-thumb {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 2rem;
+    border-radius: inherit;
+    background: rgb(23 41 56 / 28%);
+  }
+  .carousel-arrow[hidden],
+  .carousel-bar[hidden] {
+    display: none;
+  }
+  @media (width >= 48rem) {
+    .work-carousel-track {
+      gap: 1rem;
+      margin-inline: -0.375rem;
+      padding-inline: 0.375rem;
+    }
+    .work-carousel-track > :global(*) {
+      flex-basis: calc((100% - 2rem) / 3.3);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work-carousel-track {
+      cursor: grab;
+      scroll-snap-type: none;
+    }
+    .work-carousel-track.is-dragging,
+    .work-carousel-track.is-dragging :global(a) {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .carousel-arrow {
+      position: absolute;
+      inset-block-start: calc(50% - 0.5rem);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      padding: 0;
+      border: 1px solid rgb(23 41 56 / 15%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 72%);
+      color: rgb(23 41 56 / 80%);
+      box-shadow: 0 2px 8px rgb(23 41 56 / 18%);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background-color 0.15s, color 0.15s;
+    }
+    .carousel-arrow:hover {
+      background: rgb(255 255 255 / 92%);
+      color: var(--color-accent);
+    }
+    .carousel-arrow-prev {
+      inset-inline-start: 0.5rem;
+    }
+    .carousel-arrow-next {
+      inset-inline-end: 0.5rem;
+    }
+    .carousel-bar:hover .carousel-thumb {
+      background: rgb(23 41 56 / 45%);
+    }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) min(42vw, 48%);
+      column-gap: clamp(0.75rem, 3vw, 1.5rem);
+    }
+  }
+  @media (width < 48rem) {
+    .work-carousel-track {
+      scroll-padding-inline-start: calc(6% + 0.88 * var(--container-padding-inline) - 0.375rem);
+    }
+    .work-carousel-track > :global(*) {
+      scroll-snap-align: start;
+    }
+    .work-carousel-track > :global(:first-child) {
+      scroll-margin-inline-start: var(--container-padding-inline);
+    }
+    .work-carousel-track > :global(:nth-last-child(2)) {
+      scroll-snap-align: none;
+    }
+    .work-carousel-track > :global(:last-child) {
+      scroll-snap-align: end;
+      scroll-margin-inline-end: var(--container-padding-inline);
+    }
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero {
+      display: block;
+      padding-block: 0 0.25rem;
+    }
+    .hero-figure {
+      margin-block-start: 0.75rem;
+      margin-inline: calc(-1 * var(--container-padding-inline));
+    }
+    .hero-image-link:focus-visible {
+      outline-offset: -3px;
+    }
+    .hero-figure figcaption {
+      padding-inline: var(--container-padding-inline);
+    }
+    .feature-image {
+      block-size: auto;
+      aspect-ratio: 16 / 9;
+      min-block-size: 0;
+    }
+  }
+  @media (width < 48rem), (hover: none) and (pointer: coarse) {
+    .hero-copy h1 {
+      font-size: clamp(1.25rem, 6vw, 2.75rem);
+    }
+    .technology-name,
+    .lead {
+      margin-block-start: 0.625rem;
+      font-size: 0.875rem;
+    }
+    .hero-figure figcaption {
+      font-size: 0.6875rem;
+    }
+  }
+</style>
