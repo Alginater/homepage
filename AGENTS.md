@@ -82,7 +82,7 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 
 ## GitHub の設定（変更済み・変更しない）
 
-- Organization: `Alginater`、リポジトリ: `Alginater/homepage`（**Public**）
+- Organization: `Alginator`、リポジトリ: `Alginator/homepage`（**Public**）
 - 二要素認証必須。メンバーは Team `web`（Write 権限）
 - コミットの作成者メールは各自の **noreply アドレス**（非公開アドレスを含む push は GH007 で拒否される）
 
