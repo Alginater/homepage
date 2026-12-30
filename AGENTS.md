@@ -5,7 +5,7 @@ Astro で静的サイトを生成し、Cloudflare Workers の静的アセット�
 
 AI エージェント向けの指示はこのファイルにまとめる。`CLAUDE.md` は Claude Code 用にこのファイルを読み込む（`@AGENTS.md`）だけなので、内容の変更はこのファイルに対して行う。
 
-詳しい手順と背景は **`docs/ホームページ開発 環境構築 運用手順書.md`**（以下「手順書」）にある。設定の変更やトラブル対応の前に、該当する章を読むこと。
+詳しい手順と背景は **`docs/運用手順書.md`**（以下「手順書」）にある。設定の変更やトラブル対応の前に、該当する章を読むこと。
 
 | 内容 | 手順書の章 |
 |---|---|
@@ -43,7 +43,7 @@ src/
     tech/           未使用（.gitkeep のみ。コレクション未定義）
   data/works.ts     実績の取得・並び替え
   layouts/          共通レイアウト
-  pages/            index.astro, works/（一覧）, work/[...id].astro（詳細）, tech/, 404.astro
+  pages/            index.astro, achievements/（一覧・詳細）, tech/, members/, contact/, en/, 404.astro
   consts.ts         サイト名などの定数
   content.config.ts コンテンツのスキーマ
 docs/               手順書・設計資料
@@ -64,8 +64,9 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 
 - バックグラウンドの開発サーバーは `npx astro dev stop`、`npx astro dev status`、`npx astro dev logs` で管理する（実行環境によって `--background` がコマンド終了時に落ちる場合は、常駐プロセスとして `npx astro dev` を起動する）
 - 実装を追加・変更したときは、プレビュー用の開発サーバーを起動してブラウザで表示を確認できる状態にする（すでに起動中なら再起動不要）。作業終了時やローカルの片付け時にサーバーを停止する
+- 実装を追加・変更したときは、日本語版（`/` 配下）と英語版（`/en/` 配下）の双方の内容・表示を確認する
 - 変更後は必ず `npm run check` と `npm run build` が通ることを確認する
-- `npm run deploy` は使わない（下記「作業ルール」5）
+- `npm run deploy` は使わない（下記「作業ルール」6）
 
 ---
 
@@ -139,11 +140,12 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 1. **main で作業しない。** 最新の main からブランチを作る
    - `feature/` 内容の追加、`fix/` 修正、`chore/` 設定・雑務
 2. **実装を追加・変更したときは、プレビュー用の開発サーバーを起動する。** すでに起動中であればそのままでよい。作業終了時・片付け時にサーバーを停止する
-3. コミットはこまめでよい（Squash マージで1つにまとまる）
-4. push 後、PR を作成してレビューを受ける。マージは人が行う
-5. **デプロイしない。** `npx wrangler deploy` も `npm run deploy` も実行しない（本番反映は main へのマージのみ）
-6. 次の操作は行わない: force push、`git reset --hard`、Rulesets・Cloudflare・GitHub 設定の変更、`wrangler.jsonc` の `previews` や `assets` の削除
-7. 秘密情報（API トークン、パスワード）をファイルに書かない・コミットしない。`.env`、`.dev.vars` は読まない
+3. **日本語版と英語版の双方を確認する。** 実装の追加・変更時は、日本語版（`/` 配下）と英語版（`/en/` 配下）の双方への影響・反映を確認し、両方の表示を確認する
+4. コミットはこまめでよい（Squash マージで1つにまとまる）
+5. push 後、PR を作成してレビューを受ける。マージは人が行う
+6. **デプロイしない。** `npx wrangler deploy` も `npm run deploy` も実行しない（本番反映は main へのマージのみ）
+7. 次の操作は行わない: force push、`git reset --hard`、Rulesets・Cloudflare・GitHub 設定の変更、`wrangler.jsonc` の `previews` や `assets` の削除
+8. 秘密情報（API トークン、パスワード）をファイルに書かない・コミットしない。`.env`、`.dev.vars` は読まない
 
 ## コンテンツのルール
 
