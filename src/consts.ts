@@ -22,7 +22,7 @@ export const SITE_META: Record<
     description: SITE_DESCRIPTION,
   },
   en: {
-    title: 'Alginater',
+    title: 'Alginator',
     // 正式な英語名は未決定（仮訳）。決定後はここだけを変更すれば全ページに反映される。
     technologyName: 'Two-Liquid In-Situ Gelling Fire Extinguishing Agent & System',
     description:
