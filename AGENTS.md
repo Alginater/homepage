@@ -62,9 +62,10 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 | `npm run check` | 型チェック・コンテンツのスキーマ検証 |
 | `npm run preview` | 本番と同じ環境で確認（http://localhost:8787） |
 
-- バックグラウンドの開発サーバーは `astro dev stop`、`astro dev status`、`astro dev logs` で管理する
+- バックグラウンドの開発サーバーは `npx astro dev stop`、`npx astro dev status`、`npx astro dev logs` で管理する（実行環境によって `--background` がコマンド終了時に落ちる場合は、常駐プロセスとして `npx astro dev` を起動する）
+- 実装を追加・変更したときは、プレビュー用の開発サーバーを起動してブラウザで表示を確認できる状態にする（すでに起動中なら再起動不要）。作業終了時やローカルの片付け時にサーバーを停止する
 - 変更後は必ず `npm run check` と `npm run build` が通ることを確認する
-- `npm run deploy` は使わない（下記「作業ルール」4）
+- `npm run deploy` は使わない（下記「作業ルール」5）
 
 ---
 
@@ -137,11 +138,12 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 
 1. **main で作業しない。** 最新の main からブランチを作る
    - `feature/` 内容の追加、`fix/` 修正、`chore/` 設定・雑務
-2. コミットはこまめでよい（Squash マージで1つにまとまる）
-3. push 後、PR を作成してレビューを受ける。マージは人が行う
-4. **デプロイしない。** `npx wrangler deploy` も `npm run deploy` も実行しない（本番反映は main へのマージのみ）
-5. 次の操作は行わない: force push、`git reset --hard`、Rulesets・Cloudflare・GitHub 設定の変更、`wrangler.jsonc` の `previews` や `assets` の削除
-6. 秘密情報（API トークン、パスワード）をファイルに書かない・コミットしない。`.env`、`.dev.vars` は読まない
+2. **実装を追加・変更したときは、プレビュー用の開発サーバーを起動する。** すでに起動中であればそのままでよい。作業終了時・片付け時にサーバーを停止する
+3. コミットはこまめでよい（Squash マージで1つにまとまる）
+4. push 後、PR を作成してレビューを受ける。マージは人が行う
+5. **デプロイしない。** `npx wrangler deploy` も `npm run deploy` も実行しない（本番反映は main へのマージのみ）
+6. 次の操作は行わない: force push、`git reset --hard`、Rulesets・Cloudflare・GitHub 設定の変更、`wrangler.jsonc` の `previews` や `assets` の削除
+7. 秘密情報（API トークン、パスワード）をファイルに書かない・コミットしない。`.env`、`.dev.vars` は読まない
 
 ## コンテンツのルール
 
