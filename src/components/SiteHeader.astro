@@ -96,6 +96,14 @@ const links = [
       mobileMenu.open = false;
     });
 
+    // Tab で本文へ移るときや履歴から戻ったときに、メニューが本文を覆わないようにする。
+    document.addEventListener('focusin', (event) => {
+      if (event.target instanceof Node && !mobileMenu.contains(event.target)) mobileMenu.open = false;
+    });
+    window.addEventListener('pagehide', () => {
+      mobileMenu.open = false;
+    });
+
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape' || !mobileMenu.open) return;
 

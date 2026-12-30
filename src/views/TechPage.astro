@@ -27,7 +27,7 @@ const distCompareImage = isEn ? distCompareEnImage : distCompareJaImage;
 
 const pageTitle = isEn ? 'Technology' : '技術紹介';
 const pageDescription = isEn
-  ? `How our ${technologyName} works, why we developed it, and how it performed in experiments. Two solutions sprayed at a fire mix there to form a gel.`
+  ? `Learn how our system forms a gel on burning material, why we developed it for wildfires, and how it performed in small-scale tests.`
   : '混ぜ合わせるとゲルを形成する2種類の溶液を火元へ放水する「二液混合型火元ゲル化消火剤・消火システム」の仕組み、背景、実験による性能評価を紹介します。';
 
 const heroAlt = isEn
@@ -42,7 +42,7 @@ const gelPhotoAlt = isEn
 const compareTableAlt =
   '水、ゲル状消火剤、本発案の3者を、冷却効果・窒息効果・付着滞留性・延焼再燃抑制・指向性・散布しやすさ・浸透性・継続性・設備適応性・使用難易度・コスト・環境負荷・消火後の処理の13項目で比較した表';
 const timeCompareAlt = isEn
-  ? 'Box plot (Fig. 1) comparing time to fracture (seconds) under burner heating for four groups of wood specimens: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Specimens treated with our technology lasted more than twice as long as those treated with water and about 1.7 times as long as those treated with methylcellulose.'
+  ? 'Box plot (Fig. 1) comparing time to fracture (seconds) under burner heating for four groups of wood specimens: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Specimens treated with our technology lasted at least twice as long as those treated with water and about 1.7 times as long as those treated with methylcellulose.'
   : '何も塗布しない木材（DRY）、水（WAT）、メチルセルロース（MS）、本技術（ALG）の4群について、バーナー加熱から破断するまでの時間（秒）を比較した箱ひげ図（Fig. 1）。本技術（ALG）は水（WAT）の2倍以上、メチルセルロース（MS）の約1.7倍の破断時間を示している。';
 const distCompareAlt = isEn
   ? 'Box plot (Fig. 2) comparing how far fire spread (mm) in a fixed time for four groups of wood specimens: untreated (DRY), water (WAT), methylcellulose (MS), and our technology (ALG). Fire spread the shortest distance with our technology.'
@@ -73,8 +73,8 @@ const comparisonRows = [
   ['Directional control', 'Excellent', 'Poor', 'Excellent'],
   ['Ease of spraying', 'Excellent', 'Poor', 'Excellent'],
   ['Penetration', 'Excellent', 'Poor', 'Excellent'],
-  ['Continuous use', 'Excellent', 'Poor', 'Good'],
-  ['Works with existing equipment', 'Excellent', 'Poor', 'Good'],
+  ['Continuous spraying', 'Excellent', 'Poor', 'Good'],
+  ['Equipment compatibility', 'Excellent', 'Poor', 'Good'],
   ['Ease of use', 'Excellent', 'Poor', 'Good'],
   ['Cost', 'Excellent', 'Poor', 'Fair'],
   ['Low environmental impact', 'Excellent', 'Fair', 'Good'],
@@ -118,9 +118,9 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
       {
         isEn ? (
           <p>
-            Our {technologyName} sprays two separate solutions at a fire, where they mix and form a gel. This makes it
-            highly efficient at putting out fires and at preventing them from reigniting. We designed it mainly for
-            wildfires, with the aim of solving problems crews face in the field, such as scarce water and reignition.
+            We developed this system primarily for wildfires, where water can be scarce and fires can reignite.
+            It sprays two solutions separately. They mix on the burning material to form a gel that helps put out
+            the fire efficiently and keeps it from reigniting.
           </p>
         ) : (
           <p>
@@ -157,16 +157,15 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
     <section id="background" aria-labelledby="background-heading">
       <h2 id="background-heading">{isEn ? 'Background' : '背景'}</h2>
 
-      <h3>{isEn ? 'Wildfires Are on the Rise' : '増え続ける森林火災'}</h3>
+      <h3>{isEn ? 'The Growing Impact of Wildfires' : '増え続ける森林火災'}</h3>
       {
         isEn ? (
           <p>
-            Wildfire damage has been increasing in recent years, due in part to global warming. The problem is not
-            limited to Japan: it is recognized as a global challenge, with the United States and Australia among the
-            countries affected. Large wildfires release huge amounts of carbon dioxide. They also shrink forests, which
-            destroys ecosystems and reduces the amount of carbon dioxide that forests can absorb. To protect
-            people&rsquo;s lives and the global environment, we need not only to prevent wildfires but also to put them
-            out quickly and keep the burned area as small as possible.
+            Wildfire damage has increased in recent years, partly because of global warming. Japan, the United States
+            and Australia are among the many countries facing this problem. Large wildfires release vast amounts of
+            carbon dioxide. The loss of forest cover damages ecosystems and reduces the amount of carbon dioxide
+            forests can absorb. Protecting people and the environment means preventing fires and putting them out
+            quickly when they do start, so that less land burns.
           </p>
         ) : (
           <p>
@@ -237,8 +236,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           <>
             <p>Fighting wildfires poses challenges that ordinary structure fires do not.</p>
             <p>
-              One is a lack of water. Putting out a fire takes a great deal of it, so in forests with few water sources,
-              crews have to keep bringing in water from distant hydrants, rivers, and other sources.
+              Firefighting requires large amounts of water. Where local sources are scarce, crews must maintain a
+              steady supply from distant hydrants or rivers.
             </p>
             <p>
               Another major problem is reignition. Even after the visible flames are out, heat remains inside the trees
@@ -264,9 +263,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         isEn ? (
           <>
             <p>
-              Gel extinguishing agents have been studied as a way to address these problems. Spraying a gel instead of
-              water slows evaporation and coats wood surfaces efficiently, with the aim of putting out fires more
-              effectively.
+              Researchers have studied firefighting gels as a way to address these problems. Gels slow evaporation
+              and coat wood effectively, which can help put out a fire more efficiently.
             </p>
             <p>
               However, these gels are highly viscous, which makes them hard to store, transport, and spray continuously,
@@ -289,14 +287,13 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
 
     <section id="technology" aria-labelledby="technology-heading">
       <h2 id="technology-heading">
-        {isEn ? 'Our Technology: An Agent That Gels at the Fire' : '本技術：ゲル「化」消火剤'}
+        {isEn ? 'How Our Agent Forms a Gel at the Source of the Fire' : '本技術：ゲル「化」消火剤'}
       </h2>
       {
         isEn ? (
           <p>
-            We therefore developed an extinguishing agent that handles like water until it reaches the fire and then
-            works as a gel once it gets there. The result is a system that combines the easy handling of water with the
-            high extinguishing performance of a gel.
+            Our approach is to delay gel formation until the two liquids reach the fire. This makes the agent
+            as easy to handle as water while giving it the firefighting properties of a gel.
           </p>
         ) : (
           <p>
@@ -368,10 +365,10 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
               imitation salmon roe, among other things. It reacts with calcium ions to form a strong gel.
             </p>
             <p>
-              We spray a solution containing alginic acid and a solution containing calcium chloride separately, so that
-              they mix at the fire. This delivers extinguishing performance on par with a gel while handling much like
-              water, without major changes to existing equipment. The timing of the mixing can also be adjusted, which
-              allows for flexible use: for example, letting water soak thoroughly into the trees before the gel forms.
+              We spray the alginic acid solution and the calcium chloride solution separately. They mix at the
+              source of the fire. This lets crews use the liquids much like water, with no major changes to their
+              equipment, while achieving the same firefighting performance as a gel. Crews can also control when
+              the solutions mix. For example, they can let water soak into the trees before the gel forms.
             </p>
             <p>
               Alginic acid is also biodegradable and is produced from discarded seaweed, which helps reduce the
@@ -421,9 +418,9 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
       {
         isEn ? (
           <p>
-            We ran small-scale comparative experiments to test how well our technology performs. We used four types of
-            wood specimen: untreated (DRY), soaked in water (WAT), coated with methylcellulose as a representative gel
-            extinguishing agent (MS), and coated with our gelling agent (ALG).
+            In small-scale tests, we compared four groups of wood samples. We left one group untreated (DRY),
+            soaked another in water (WAT), and coated the other two with either methylcellulose (MS), a conventional
+            gel used for comparison, or our agent (ALG).
           </p>
         ) : (
           <p>
@@ -438,7 +435,7 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
           <p>
             To see how well each agent protects wood exposed to flames, we applied a burner flame to the center of each
             specimen and measured the time until it broke. Fig. 1 shows the results. Specimens treated with our
-            technology lasted more than twice as long as those treated with water, and about 1.7 times as long as those
+            technology lasted at least twice as long as those treated with water and about 1.7 times as long as those
             treated with the gel agent.
           </p>
         ) : (
@@ -481,8 +478,8 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         isEn ? (
           <p>
             To see how well each agent prevents fire from spreading, we ignited the exposed end of each specimen and
-            measured the length charred by the flames in a fixed time. Fig. 2 shows the results. Our technology was
-            again the most effective.
+            measured the length of the charred section after a fixed time. Samples treated with our agent had
+            the shortest charred sections (Fig. 2).
           </p>
         ) : (
           <p>
@@ -524,21 +521,25 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
         isEn ? (
           <>
             <p>
-              To evaluate how well our agent puts out an actual fire, we ran a performance test based on Article 3 of
+              We designed our fire suppression test with reference to Article 3 of
               Japan&rsquo;s{' '}
               <a href="https://www.fdma.go.jp/en/items/syoukaki.pdf"
                 >Ordinance for Technical Specifications pertaining to Fire Extinguishers</a
               >{' '}
-              (provisional English translation;{' '}
+              (provisional English translation,{' '}
               <a href="https://laws.e-gov.go.jp/document?lawid=339M50000008027">original text in Japanese</a>, accessed
-              December 30, 2026). We stacked wood in a crisscross crib, lit it, and let it burn for 3 minutes so that
-              the fire was well established. We then applied equal volumes of either water or our agent. After
-              confirming that no flames remained, we used a blower for 2 minutes to reproduce the strong winds of a
-              wildfire. If the wood did not reignite, we counted the fire as completely extinguished.
+              December 30, 2026).
             </p>
             <p>
-              Fig. 3 shows how many of the three trials at each volume ended in complete extinguishment. Our technology
-              put out the fire with about one-third as much liquid as water.
+              We stacked wood in alternating layers at right angles and let it burn for three minutes. In separate
+              trials, we applied the same volume of water or our agent. Once the flames were out, we used a blower
+              for two minutes to simulate strong winds during a wildfire. We counted a fire as completely extinguished
+              only if the wood did not reignite.
+            </p>
+            <p>
+              Figure 3 shows the results of three trials at each volume. Our agent achieved complete extinguishment
+              in two of three trials at 100 mL. Water achieved the same result at 300 mL. In this test, our agent
+              achieved the same success rate with about one-third as much liquid.
             </p>
           </>
         ) : (
@@ -610,10 +611,10 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
       {
         isEn ? (
           <p>
-            These experiments show that our technology protects against burning and fire spread better than water or an
-            existing gel agent, and that it can put out a fire and keep it from reigniting with less liquid than water.
-            We believe these properties will lead to faster, more efficient firefighting in wildfires, where water is
-            hard to secure and reignition is a constant concern.
+            In these small-scale tests, our agent protected wood from burning and limited fire spread more effectively
+            than water or the methylcellulose gel. It also put out the fire and prevented reignition with less liquid
+            than water alone. We believe this could help crews fight wildfires more quickly and efficiently where
+            water is scarce and fires can easily reignite.
           </p>
         ) : (
           <p>
@@ -638,6 +639,17 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
 </BaseLayout>
 
 <script>
+  // 両言語に共通する目次のリンクだけを言語切り替え先に引き継ぐ。
+  const languageLink = document.querySelector<HTMLAnchorElement>('.site-header .language');
+  if (languageLink) {
+    const sections = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'), (link) => link.hash);
+    const syncSection = () => {
+      languageLink.hash = sections.includes(location.hash) ? location.hash : '';
+    };
+    syncSection();
+    window.addEventListener('hashchange', syncSection);
+  }
+
   const dialog = document.querySelector<HTMLDialogElement>('#tech-image-dialog');
   const dialogImg = document.querySelector<HTMLImageElement>('#tech-image-dialog-img');
   const triggers = document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-trigger]');
@@ -704,6 +716,7 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
   :global(:lang(en)) .page-header h1 {
     letter-spacing: -0.015em;
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .toc {
     margin-block: 1.5rem 2.5rem;
@@ -725,6 +738,14 @@ const dialogCloseLabel = isEn ? 'Close' : '閉じる';
     margin: 0;
     padding-inline-start: 1.25rem;
     font-size: 0.9375rem;
+  }
+  .toc:lang(en) ol {
+    column-gap: 2.5rem;
+  }
+  @media (width < 36rem) {
+    .toc:lang(en) ol {
+      flex-direction: column;
+    }
   }
   .toc a {
     text-underline-offset: 0.2em;

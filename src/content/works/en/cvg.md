@@ -1,7 +1,7 @@
 ---
-title: "Grand Prize at Campus Venture Grand Prix Tokyo"
+title: "Grand Prize at CVG Tokyo"
 date: 2026-12-02
-summary: "We won the Grand Prize at the Tokyo Competition and will advance to the National Competition."
+summary: "We qualified for the national competition."
 tags: []
 sources:
   - label: "Results of the 23rd Campus Venture Grand Prix Tokyo Competition (Japanese)"
@@ -11,4 +11,4 @@ thumbnail:
   alt: "Three team members on stage holding the Grand Prize board at the Campus Venture Grand Prix Tokyo Competition"
 ---
 
-We won the Grand Prize at the Campus Venture Grand Prix (CVG) Tokyo Competition, organized by the CVG Tokyo Executive Committee. The award also earned us a place in the CVG National Competition, scheduled for February 25, 2027. Time is short, but we will keep preparing so that we can live up to expectations.
+We won the Grand Prize at the Tokyo round of the Campus Venture Grand Prix (CVG), organized by the CVG Tokyo Executive Committee. This qualifies us for the CVG National Competition, scheduled for February 25, 2027. We’ll make the most of the short time we have to prepare and do our best to live up to expectations.

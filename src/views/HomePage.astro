@@ -25,10 +25,10 @@ const copy =
         heroCaption: 'Concept diagram',
         closeAria: 'Close',
         techSectionTitle: 'Technology',
-        techFeatureTitle: 'Extinguishing Agent & Method',
-        techFeatureDesc: 'Why we started this research, and how our method puts out fires.',
+        techFeatureTitle: 'How the Agent Works',
+        techFeatureDesc: 'Explore the research behind our system and how it puts out fires.',
         worksSectionTitle: 'Recent Achievements',
-        worksSectionLink: 'All Achievements',
+        worksSectionLink: 'View all achievements',
         prevWorkAria: 'Show previous achievement',
         nextWorkAria: 'Show next achievement',
         emptyWorks: 'Coming soon.',
@@ -374,6 +374,7 @@ const worksHref = getLocalizedPath('/works/', locale);
   }
   :global(:lang(en)) .technology-name {
     overflow-wrap: break-word;
+    text-wrap: balance;
   }
   .lead {
     grid-area: lead;
@@ -545,6 +546,8 @@ const worksHref = getLocalizedPath('/works/', locale);
   }
   .carousel-bar {
     position: relative;
+    /* リサイズ直後のつまみのはみ出しを抑え、上下の操作領域は残す */
+    overflow-x: clip;
     display: block;
     block-size: 0.125rem;
     margin-block-start: 0.875rem;
@@ -592,7 +595,8 @@ const worksHref = getLocalizedPath('/works/', locale);
     }
     .carousel-arrow {
       position: absolute;
-      inset-block-start: calc(50% - 0.5rem);
+      /* 矢印がカードの見出しに重ならないように写真内に収める */
+      inset-block-start: clamp(2.5rem, 9vw, 5rem);
       z-index: 1;
       display: grid;
       place-items: center;
@@ -671,6 +675,9 @@ const worksHref = getLocalizedPath('/works/', locale);
   @media (width < 48rem), (hover: none) and (pointer: coarse) {
     .hero-copy h1 {
       font-size: clamp(1.25rem, 6vw, 2.75rem);
+    }
+    .hero-copy h1:lang(en) {
+      font-size: clamp(2rem, 8vw, 2.75rem);
     }
     .technology-name,
     .lead {

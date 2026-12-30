@@ -18,7 +18,7 @@ const { title, date, tags, thumbnail } = work.data;
 const slug = getWorkSlug(work);
 const detailPath = getLocalizedPath(`/work/${slug.split('/').map(encodeURIComponent).join('/')}/`, locale);
 const [openingParagraph = ''] = (work.body ?? '').trim().split(/\r?\n\s*\r?\n/, 1);
-const excerpt = openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const excerpt = locale === 'en' ? work.data.summary : openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const fallback = getWorkFallback(locale);
 ---
 
@@ -129,6 +129,11 @@ const fallback = getWorkFallback(locale);
   :global(:lang(en)) h3,
   :global(:lang(en)) .excerpt {
     overflow-wrap: break-word;
+  }
+  @media (width < 25rem) {
+    .card-copy:lang(en) {
+      padding-inline: 0.5rem;
+    }
   }
   /* 英語の見出しは文字数が多く、2列表示では2行に収まりにくい */
   @media (width < 48rem) {
