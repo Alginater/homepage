@@ -105,7 +105,7 @@ wrangler.jsonc      Cloudflare Workers の設定（設定の正本）
 
 ## Cloudflare の設定（変更済み・変更しない）
 
-- Worker 名: `homepage`（`wrangler.jsonc` の `name` と一致させる必要がある）
+- Worker 名: `www`（`wrangler.jsonc` の `name` と一致させる必要がある）
 - workers.dev サブドメイン: メールアドレス由来の初期値から変更済み
 - 独自ドメイン: 未設定（設定時は Custom Domain を使う。**workers.dev ルートは無効にしない**。無効にするとプレビュー URL も無効になる）
 
