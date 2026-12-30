@@ -16,18 +16,32 @@ const { work, locale } = Astro.props;
 const fallback = getWorkFallback(locale);
 const { title, date, summary, tags, sources, thumbnail = fallback } = work.data;
 const { Content } = await render(work);
-const worksHref = getLocalizedPath('/works/', locale);
-const backLabel = locale === 'en' ? '← All Achievements' : '← 実績一覧';
+const worksHref = getLocalizedPath('/achievements/', locale);
+const backLabel = locale === 'en' ? 'All Achievements' : '実績一覧';
 // 対訳がまだない実績では、切り替え先を相手言語の実績一覧にする
 const otherLocale = UI_TEXT[locale].switchLangTarget;
 const alternateHref = (await hasWorkInLocale(getWorkSlug(work), otherLocale))
   ? undefined
-  : getLocalizedPath('/works/', otherLocale);
+  : getLocalizedPath('/achievements/', otherLocale);
 ---
 
 <BaseLayout title={title} description={summary} locale={locale} alternateHref={alternateHref}>
   <article class="work-detail">
-    <p class="back"><a href={worksHref}>{backLabel}</a></p>
+    <p class="back">
+      <a href={worksHref}>
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+          <path
+            d="M19 12H5M11 6l-6 6 6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span class="back-label">{backLabel}</span>
+      </a>
+    </p>
     <h1>{title}</h1>
     <p class="date muted"><FormattedDate date={date} locale={locale} /></p>
     {
@@ -60,10 +74,27 @@ const alternateHref = (await hasWorkInLocale(getWorkSlug(work), otherLocale))
     margin-inline: auto;
   }
   .back {
-    margin: 0;
+    margin: 0 0 0.75rem;
+  }
+  .back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .back a svg {
+    flex: none;
+  }
+  .back a:hover .back-label,
+  .back a:focus-visible .back-label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   h1 {
-    margin-bottom: 0;
+    margin-block: 0;
   }
   .date {
     margin-block-start: 0.5rem;

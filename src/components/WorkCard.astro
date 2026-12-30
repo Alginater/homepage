@@ -16,7 +16,7 @@ const { work, heading: Heading = 'h3' } = Astro.props;
 const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
 const { title, date, tags, thumbnail } = work.data;
 const slug = getWorkSlug(work);
-const detailPath = getLocalizedPath(`/work/${slug.split('/').map(encodeURIComponent).join('/')}/`, locale);
+const detailPath = getLocalizedPath(`/achievements/${slug.split('/').map(encodeURIComponent).join('/')}/`, locale);
 const [openingParagraph = ''] = (work.body ?? '').trim().split(/\r?\n\s*\r?\n/, 1);
 const excerpt = locale === 'en' ? work.data.summary : openingParagraph.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const fallback = getWorkFallback(locale);
