@@ -42,7 +42,7 @@ export const UI_TEXT = {
     nav: {
       home: 'ホーム',
       tech: '技術',
-      works: '実績',
+      achievements: '実績',
       members: 'メンバー',
       contact: '問い合わせ',
     },
@@ -60,7 +60,7 @@ export const UI_TEXT = {
     nav: {
       home: 'Home',
       tech: 'Technology',
-      works: 'Achievements',
+      achievements: 'Achievements',
       members: 'Team',
       contact: 'Contact',
     },

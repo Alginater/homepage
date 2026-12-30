@@ -7,7 +7,7 @@ sources:
   - label: "Results of the 23rd Campus Venture Grand Prix Tokyo Competition (Japanese)"
     url: "https://cvg.nikkan.co.jp/results-2026#tokyo"
 thumbnail:
-  image: ../../../assets/works/cvg.jpg
+  image: ../../../assets/achievements/cvg.jpg
   alt: "Three team members on stage holding the Grand Prize board at the Campus Venture Grand Prix Tokyo Competition"
 ---
 

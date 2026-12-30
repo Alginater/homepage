@@ -13,21 +13,21 @@ const locale = resolveLocale(Astro.props.locale ?? Astro.currentLocale);
 const ui = UI_TEXT[locale];
 const siteTitle = SITE_META[locale].title;
 const homeHref = getLocalizedPath('/', locale);
-const workDetailPrefix = locale === 'en' ? '/en/achievements/' : '/achievements/';
+const achievementDetailPrefix = locale === 'en' ? '/en/achievements/' : '/achievements/';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const langHref = Astro.props.alternateHref ?? getAlternatePath(Astro.url.pathname, ui.switchLangTarget);
 
 const links = [
-  { href: getLocalizedPath('/', locale), label: ui.nav.home, isWorks: false },
-  { href: getLocalizedPath('/tech/', locale), label: ui.nav.tech, isWorks: false },
-  { href: getLocalizedPath('/achievements/', locale), label: ui.nav.works, isWorks: true },
-  { href: getLocalizedPath('/members/', locale), label: ui.nav.members, isWorks: false },
-  { href: getLocalizedPath('/contact/', locale), label: ui.nav.contact, isWorks: false },
-].map(({ href, label, isWorks }) => ({
+  { href: getLocalizedPath('/', locale), label: ui.nav.home, isAchievements: false },
+  { href: getLocalizedPath('/tech/', locale), label: ui.nav.tech, isAchievements: false },
+  { href: getLocalizedPath('/achievements/', locale), label: ui.nav.achievements, isAchievements: true },
+  { href: getLocalizedPath('/members/', locale), label: ui.nav.members, isAchievements: false },
+  { href: getLocalizedPath('/contact/', locale), label: ui.nav.contact, isAchievements: false },
+].map(({ href, label, isAchievements }) => ({
   href,
   label,
   current: currentPath === (href.replace(/\/$/, '') || '/'),
-  section: isWorks && currentPath.startsWith(workDetailPrefix),
+  section: isAchievements && currentPath.startsWith(achievementDetailPrefix),
 }));
 ---
 

@@ -7,7 +7,7 @@ sources:
   - label: "Japanese Patent No. 7953804 on J-PlatPat (Japanese)"
     url: "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7953804/15/ja"
 thumbnail:
-  image: ../../../assets/works/patent-certificate.jpg
+  image: ../../../assets/achievements/patent-certificate.jpg
   alt: "Certificate of Patent for Japanese Patent No. 7953804 (main sheet and continuation sheet)"
 ---
 

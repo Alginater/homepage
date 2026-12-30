@@ -1,21 +1,21 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getSiteWorks, getWorkSlug } from '../../../data/works';
-import WorkDetailPage from '../../../views/WorkDetailPage.astro';
+import { getAchievementSlug, getSiteAchievements } from '../../../data/achievements';
+import AchievementDetailPage from '../../../views/AchievementDetailPage.astro';
 
 export async function getStaticPaths() {
-  const works = await getSiteWorks('en');
-  return works.map((work) => ({
-    params: { id: getWorkSlug(work) },
-    props: { work },
+  const achievements = await getSiteAchievements('en');
+  return achievements.map((achievement) => ({
+    params: { id: getAchievementSlug(achievement) },
+    props: { achievement },
   }));
 }
 
 interface Props {
-  work: CollectionEntry<'works'>;
+  achievement: CollectionEntry<'achievements'>;
 }
 
-const { work } = Astro.props;
+const { achievement } = Astro.props;
 ---
 
-<WorkDetailPage work={work} locale="en" />
+<AchievementDetailPage achievement={achievement} locale="en" />

@@ -7,7 +7,7 @@ sources:
   - label: "消防防災科学技術賞令和8年度の表彰"
     url: "https://nrifd.fdma.go.jp/exchange_collaborate/hyosho/hyosho_r08/index.html"
 thumbnail:
-  image: ../../assets/works/shobo.jpg
+  image: ../../assets/achievements/shobo.jpg
   alt: "第74回全国消防技術者会議の会場の写真"
 ---
 
