@@ -153,12 +153,31 @@ const links = [
     display: flex;
     flex: none;
     align-items: center;
-    gap: 1.5rem;
+    gap: clamp(0.9rem, 2.4vw, 1.7rem);
   }
   .mobile-menu {
     display: none;
   }
-  .language,
+  .language {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--site-header-height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 1;
+  }
+  .language:not(:disabled) {
+    cursor: pointer;
+  }
+  .language:not(:disabled):hover {
+    color: var(--color-accent);
+  }
   summary {
     display: grid;
     place-items: center;
@@ -166,17 +185,8 @@ const links = [
     min-block-size: 2.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    font: inherit;
-  }
-  .language {
-    background: var(--color-surface);
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    opacity: 1;
-  }
-  summary {
     color: var(--color-text);
+    font: inherit;
     list-style: none;
     cursor: pointer;
   }
@@ -234,6 +244,10 @@ const links = [
     }
     .header-controls {
       gap: 0.375rem;
+    }
+    .language {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
     }
     .mobile-menu {
       display: block;
